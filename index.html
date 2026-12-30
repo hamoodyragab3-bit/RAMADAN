@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -301,17 +300,86 @@
     .modal.open { display: flex; }
     .mcard {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: #fff;
       border-radius: 18px;
       padding: 18px;
-      max-height: 85vh;
+      max-height: 86vh;
       overflow: auto;
     }
     .mcard h3 { margin: 0 0 10px; color: var(--green); }
     .mfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
-    .adhkar-list { margin: 0; padding: 0 20px 0 0; }
-    .adhkar-list li { margin: 10px 0; line-height: 1.9; font-size: 13px; }
+
+    /* بطاقات الأذكار بأسلوب المصلي مع عدّاد تفاعلي */
+    .musalli-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--pale);
+      border: 1px solid #cce8db;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .dhikr-card {
+      background: #fff;
+      border: 1.5px solid #dce7e1;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      transition: border-color .2s, background .2s;
+    }
+    .dhikr-card.completed {
+      border-color: #79cfa8;
+      background: #f4fcf8;
+    }
+    .dhikr-text {
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--txt);
+      margin-bottom: 8px;
+    }
+    .dhikr-note {
+      font-size: 11px;
+      color: var(--mut);
+      margin-bottom: 8px;
+    }
+    .dhikr-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tasbeeh-btn {
+      flex: 1;
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, #0f5c41, #157553);
+      color: #fff;
+      font: 800 13px 'Cairo', sans-serif;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tasbeeh-btn.done-btn {
+      background: #1b8c64;
+    }
+    .reset-dhikr-btn {
+      border: 1px solid var(--line);
+      background: #fafcfb;
+      color: var(--mut);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: 700 11px 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
     .quran-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .quran-page {
       display: block;
@@ -430,22 +498,38 @@
       font-size: 13px;
     }
     .alert-dismiss:hover { background: #fee4e2; color: var(--red); }
+
+    /* تصاميم متعددة ومتجددة لشهادات التقدير حسب مستوى النقاط */
     .certificate-stage { position: fixed; left: -10000px; top: 0; width: 1100px; height: 780px; padding: 32px; background: #fffdf6; }
     .certificate-paper {
       height: 100%;
       border: 12px double #0b4632;
       outline: 3px solid #ebd083;
       outline-offset: -24px;
-      padding: 65px 55px;
+      padding: 60px 55px;
       text-align: center;
       color: #0b4632;
       background: radial-gradient(circle at center, #fff 0, #fffdf6 75%);
       font-family: 'Cairo', Arial, sans-serif;
     }
-    .certificate-paper h2 { font-family: 'Amiri', serif; font-size: 58px; margin: 20px 0; }
-    .certificate-paper .cert-name { font-size: 48px; font-weight: 800; color: #157553; margin: 28px 0; }
-    .certificate-paper .cert-copy { font-size: 25px; line-height: 2; }
-    .certificate-paper .cert-points { display: inline-block; margin: 18px; padding: 12px 35px; border: 2px solid #ebd083; border-radius: 18px; font-size: 30px; font-weight: 800; }
+    .certificate-paper.tier-1000 {
+      border-color: #1e3a5f;
+      outline-color: #d4af37;
+      color: #102a43;
+      background: linear-gradient(145deg, #f8fafc 0%, #eef4fb 65%, #fff9e6 100%);
+    }
+    .certificate-paper.tier-2000 {
+      border-color: #6b21a8;
+      outline-color: #f59e0b;
+      color: #3b0764;
+      background: linear-gradient(145deg, #faf5ff 0%, #fffbeb 60%, #f0fdf4 100%);
+    }
+    .certificate-paper h2 { font-family: 'Amiri', serif; font-size: 56px; margin: 16px 0; }
+    .certificate-paper .cert-name { font-size: 46px; font-weight: 800; color: #157553; margin: 24px 0; }
+    .certificate-paper.tier-1000 .cert-name { color: #1d4ed8; }
+    .certificate-paper.tier-2000 .cert-name { color: #7e22ce; }
+    .certificate-paper .cert-copy { font-size: 24px; line-height: 1.9; }
+    .certificate-paper .cert-points { display: inline-block; margin: 16px; padding: 10px 34px; border: 2px solid #ebd083; border-radius: 18px; font-size: 28px; font-weight: 800; }
     @media(max-width:420px){ .prayer-times-grid{ grid-template-columns: repeat(3, 1fr); } }
   </style>
 </head>
@@ -453,7 +537,10 @@
   <div class="shell">
     <header class="hero">
       <div class="top">
-        <button type="button" class="admin-btn" id="userLogoutTop" style="display:none">↩ تسجيل خروج</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="admin-btn" id="userPassBtn" style="display:none">🔑 تغيير كلمة المرور</button>
+          <button type="button" class="admin-btn" id="userLogoutTop" style="display:none">↩ تسجيل خروج</button>
+        </div>
         <button type="button" class="admin-btn" id="adminTop">🔒 لوحة المشرف</button>
       </div>
       <h1>المواظبة على الطاعة</h1>
@@ -511,7 +598,10 @@
       </section>
 
       <section class="prayer-times" aria-live="polite">
-        <div class="prayer-times-head"><span>🕌 مواقيت الصلاة — دمياط، مصر</span><span class="hint">تُحدّث تلقائيًا</span></div>
+        <div class="prayer-times-head">
+          <span>🕌 مواقيت الصلاة — دمياط، مصر</span>
+          <button type="button" class="btn" id="testAdhanBtn">🔊 تجربة الأذان</button>
+        </div>
         <div id="prayerTimesStatus" class="location-note">جارٍ تحميل مواقيت الصلاة لدمياط...</div>
         <div class="prayer-times-grid" id="prayerTimesGrid"></div>
         <div class="next-prayer" id="nextPrayerText"></div>
@@ -520,24 +610,24 @@
       <!-- مركز إشعارات التنبيه -->
       <section class="alerts-card" aria-live="polite">
         <div class="alerts-head">
-          <span>🔔 إشعارات التنبيه</span>
+          <span>🔔 إشعارات التنبيه والأذان</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="btn primary" id="enablePushBtn">تفعيل إشعارات الجهاز</button>
             <button type="button" class="btn" id="clearAlertsBtn">مسح الكل</button>
           </div>
         </div>
-        <div id="notifPermissionStatus" class="location-note">تنبيهات داخل التطبيق مفعّلة تلقائيًا؛ يمكنك أيضًا تفعيل إشعارات المتصفح/الجهاز.</div>
+        <div id="notifPermissionStatus" class="location-note">تنبيهات داخل التطبيق والأذان عند كل صلاة مفعّلة تلقائيًا.</div>
         <div class="alerts-controls">
-          <button type="button" class="alert-toggle-chip active" id="togglePrayerAlerts">🕌 مواقيت الصلاة</button>
+          <button type="button" class="alert-toggle-chip active" id="togglePrayerAlerts">🕌 الأذان ومواقيت الصلاة</button>
           <button type="button" class="alert-toggle-chip active" id="toggleDailyReminder">📝 تذكير التسجيل اليومي</button>
           <button type="button" class="alert-toggle-chip active" id="toggleWirdReminder">📖 الأذكار والقرآن</button>
-          <button type="button" class="alert-toggle-chip active" id="toggleSoundChime">🔊 صوت التنبيه</button>
+          <button type="button" class="alert-toggle-chip active" id="toggleSoundChime">🔊 صوت الأذان والتنبيه</button>
         </div>
         <div class="alert-feed" id="alertFeed">
           <div class="alert-item">
             <div>
               <b>مرحبًا بك في مركز التنبيهات</b>
-              <span>ستصلك هنا تنبيهات مواقيت الصلاة، وتذكير تسجيل المتابعة اليومية، والأذكار والورد.</span>
+              <span>ستصلك هنا تنبيهات الأذان عند كل صلاة، وتذكير تسجيل المتابعة اليومية، والأذكار والورد.</span>
               <small>الآن</small>
             </div>
           </div>
@@ -633,11 +723,29 @@
 
   <div class="modal" id="changePassModal">
     <div class="mcard">
-      <h3>تغيير كلمة السر</h3>
+      <h3>تغيير كلمة سر المشرف</h3>
       <input type="password" class="name" id="newPass" placeholder="كلمة السر الجديدة">
       <div class="mfoot">
         <button type="button" class="btn" data-close="changePassModal">إلغاء</button>
         <button type="button" class="btn primary" id="savePassBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="userChangePassModal">
+    <div class="mcard">
+      <h3>تغيير كلمة مرور الحساب</h3>
+      <div class="field">
+        <label for="currentUserPass">كلمة المرور الحالية</label>
+        <input type="password" class="name" id="currentUserPass" placeholder="أدخل كلمة المرور الحالية">
+      </div>
+      <div class="field">
+        <label for="newUserPass">كلمة المرور الجديدة</label>
+        <input type="password" class="name" id="newUserPass" placeholder="4 أحرف على الأقل">
+      </div>
+      <div class="mfoot">
+        <button type="button" class="btn" data-close="userChangePassModal">إلغاء</button>
+        <button type="button" class="btn primary" id="saveUserPassBtn">تحديث كلمة المرور</button>
       </div>
     </div>
   </div>
@@ -647,7 +755,7 @@
       <h3>تم حفظ المتابعة بنجاح 🌿</h3>
       <div class="box" id="confirmBody"></div>
       <div class="mfoot">
-        <button class="btn" id="certificateBtn" type="button" style="display:none">🏆 تحميل شهادة 500 نقطة PDF</button>
+        <button class="btn" id="certificateBtn" type="button" style="display:none">🏆 تحميل شهادة التقدير PDF</button>
         <button type="button" class="btn primary" data-close="confirmModal">حسنًا</button>
       </div>
     </div>
@@ -664,7 +772,7 @@
   <div class="modal" id="dailyWirdModal">
     <div class="mcard">
       <h3 id="dailyWirdTitle"></h3>
-      <div class="box" id="dailyWirdBody"></div>
+      <div id="dailyWirdBody"></div>
       <div class="mfoot" id="dailyWirdActions"></div>
     </div>
   </div>
@@ -758,7 +866,7 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    // نظام إشعارات التنبيه (داخلي + إشعارات المتصفح + نغمة صوتية خفيفة)
+    // نظام إشعارات التنبيه وصوت الأذان عند كل صلاة
     let alertPrefs = {
       prayer: true,
       daily: true,
@@ -801,6 +909,39 @@
       return !!firedAlerts[slotKey];
     }
 
+    // لحن نداء الأذان عند دخول وقت الصلاة
+    function playAdhanCall(prayerLabel = "الصلاة") {
+      if (!alertPrefs.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [
+          { f: 293.66, d: 0.45 },
+          { f: 392.00, d: 0.55 },
+          { f: 440.00, d: 0.50 },
+          { f: 392.00, d: 0.65 },
+          { f: 329.63, d: 0.55 },
+          { f: 392.00, d: 0.85 }
+        ];
+        let offset = 0.05;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, ctx.currentTime + offset);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + offset + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + n.d + 0.02);
+          offset += n.d + 0.08;
+        });
+      } catch (e) {}
+    }
+
     function playGentleChime() {
       if (!alertPrefs.sound) return;
       try {
@@ -828,7 +969,7 @@
       const feed = $("alertFeed");
       if (!feed) return;
       if (!inAppAlerts.length) {
-        feed.innerHTML = `<div class="alert-item"><div><b>لا توجد تنبيهات نشطة حاليًا</b><span>سننبّهك تلقائيًا عند دخول أوقات الصلاة أو تذكير التسجيل والأذكار.</span><small>${timeText(new Date())}</small></div></div>`;
+        feed.innerHTML = `<div class="alert-item"><div><b>لا توجد تنبيهات نشطة حاليًا</b><span>سننبّهك تلقائيًا بالأذان عند دخول كل صلاة وعند مواعيد الأذكار والتسجيل.</span><small>${timeText(new Date())}</small></div></div>`;
         return;
       }
       feed.innerHTML = inAppAlerts.map(item => `
@@ -851,7 +992,7 @@
       });
     }
 
-    async function triggerAlertNotification(title, body, slotKey = null) {
+    async function triggerAlertNotification(title, body, slotKey = null, isAdhan = false, prayerLabel = "") {
       if (slotKey && hasAlertFired(slotKey)) return;
       if (slotKey) markAlertFired(slotKey);
 
@@ -864,7 +1005,8 @@
       inAppAlerts = [entry, ...inAppAlerts].slice(0, 12);
       renderAlertFeed();
       toast(`${title}: ${body}`);
-      playGentleChime();
+      if (isAdhan) playAdhanCall(prayerLabel);
+      else playGentleChime();
 
       if ("Notification" in window && Notification.permission === "granted") {
         try {
@@ -889,15 +1031,15 @@
       const el = $("notifPermissionStatus");
       if (!el) return;
       if (!("Notification" in window)) {
-        el.textContent = "المتصفح لا يدعم إشعارات النظام؛ التنبيهات الداخلية مفعّلة بالكامل.";
+        el.textContent = "المتصفح لا يدعم إشعارات النظام؛ التنبيهات والأذان الداخلي مفعّلان بالكامل.";
         return;
       }
       if (Notification.permission === "granted") {
-        el.textContent = "إشعارات الجهاز والتنبيهات الداخلية مفعّلة بنجاح.";
+        el.textContent = "إشعارات الجهاز والأذان عند كل صلاة مفعّلان بنجاح.";
       } else if (Notification.permission === "denied") {
-        el.textContent = "إذن إشعارات المتصفح مرفوض حاليًا؛ التنبيهات الداخلية تعمل تلقائيًا.";
+        el.textContent = "إذن إشعارات المتصفح مرفوض حاليًا؛ التنبيهات والأذان الداخلي يعملان تلقائيًا.";
       } else {
-        el.textContent = "التنبيهات الداخلية مفعّلة؛ اضغط «تفعيل إشعارات الجهاز» للسماح بإشعارات النظام.";
+        el.textContent = "الأذان والتنبيهات الداخلية مفعّلة؛ اضغط «تفعيل إشعارات الجهاز» للسماح بإشعارات النظام.";
       }
     }
 
@@ -922,15 +1064,18 @@
 
           if (diffMins <= 0 && diffMins >= -2) {
             triggerAlertNotification(
-              `🕌 حان الآن وقت ${label}`,
-              `دخل وقت صلاة ${label} حسب توقيت دمياط.`,
-              `prayer_now_${dStr}_${key}`
+              `🕌 حان الآن وقت أذان ${label}`,
+              `الله أكبر، الله أكبر — حان وقت صلاة ${label} حسب توقيت دمياط.`,
+              `prayer_now_${dStr}_${key}`,
+              true,
+              label
             );
           } else if (diffMins <= 10 && diffMins >= 8) {
             triggerAlertNotification(
-              `⏳ اقترب وقت ${label}`,
+              `⏳ اقترب أذان ${label}`,
               `متبقي حوالي 10 دقائق على أذان ${label}.`,
-              `prayer_soon_${dStr}_${key}`
+              `prayer_soon_${dStr}_${key}`,
+              false
             );
           }
         }
@@ -943,7 +1088,8 @@
           triggerAlertNotification(
             "📝 تذكير بتسجيل المتابعة اليومية",
             `لم تقم بتسجيل متابعة اليوم بعد يا ${currentUser.name}؛ سجّل صلواتك وأورادك الآن.`,
-            `daily_log_${dStr}_${slugName(currentUser.name)}`
+            `daily_log_${dStr}_${slugName(currentUser.name)}`,
+            false
           );
         }
       }
@@ -953,20 +1099,21 @@
           triggerAlertNotification(
             "🌅 تذكير بأذكار الصباح",
             "ابدأ يومك بقراءة أذكار الصباح (+5 نقاط).",
-            `wird_morning_${dStr}`
+            `wird_morning_${dStr}`,
+            false
           );
         }
         if (hour >= 16 && hour <= 22 && (!state.adhkarEvening || !state.quran)) {
           triggerAlertNotification(
             "📖 تذكير بالأذكار وورد القرآن",
             "لا تنسَ ورد القرآن اليومي (+25 نقطة) وأذكار المساء (+5 نقاط).",
-            `wird_evening_${dStr}`
+            `wird_evening_${dStr}`,
+            false
           );
         }
       }
     }
 
-    // التبديل بين تبويبات الدخول وإنشاء الحساب
     $("tabLogin").onclick = () => {
       $("tabLogin").classList.add("active");
       $("tabRegister").classList.remove("active");
@@ -1010,6 +1157,7 @@
       $("authView").style.display = "none";
       $("mainContent").classList.remove("app-hidden");
       $("userLogoutTop").style.display = "inline-block";
+      $("userPassBtn").style.display = "inline-block";
       $("welcomeName").textContent = user.name;
       loadExisting();
       renderCards();
@@ -1025,7 +1173,45 @@
       $("mainContent").classList.add("app-hidden");
       $("authView").style.display = "block";
       $("userLogoutTop").style.display = "none";
+      $("userPassBtn").style.display = "none";
       toast("تم تسجيل الخروج");
+    };
+
+    // تغيير كلمة مرور حساب المشارك
+    $("userPassBtn").onclick = () => {
+      $("currentUserPass").value = "";
+      $("newUserPass").value = "";
+      $("userChangePassModal").classList.add("open");
+    };
+
+    $("saveUserPassBtn").onclick = async () => {
+      if (!currentUser) return toast("سجّل الدخول أولاً");
+      const curr = $("currentUserPass").value.trim();
+      const next = $("newUserPass").value.trim();
+      if (!curr || next.length < 4) {
+        return toast("أدخل كلمة المرور الحالية والجديدة (4 أحرف على الأقل)");
+      }
+      const btn = $("saveUserPassBtn");
+      btn.disabled = true;
+      btn.textContent = "جارٍ التحديث...";
+      try {
+        const ref = doc(db, "muwazaba_users", slugName(currentUser.name));
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return toast("تعذّر العثور على الحساب");
+        const data = snap.data();
+        if (data.password !== curr) {
+          return toast("كلمة المرور الحالية غير صحيحة");
+        }
+        await setDoc(ref, { ...data, password: next, passwordUpdatedAt: new Date().toISOString() });
+        $("userChangePassModal").classList.remove("open");
+        toast("تم تحديث كلمة مرور حسابك بنجاح");
+      } catch (err) {
+        console.error(err);
+        toast("حدث خطأ أثناء تحديث كلمة المرور");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تحديث كلمة المرور";
+      }
     };
 
     $("doRegisterBtn").onclick = async () => {
@@ -1208,28 +1394,58 @@
         .reduce((sum, r) => sum + (Number(r.points) || 0), 0);
     }
 
+    // شهادة تقدير متجددة التصميم والمسمى حسب مستوى النقاط
+    function getCertificateTheme(total) {
+      if (total >= 2000) {
+        return {
+          tierClass: "tier-2000",
+          badge: "👑 شهادة التميّز الماسي الكبرى",
+          title: "وسام المواظبة الكبرى",
+          subtitle: "تُمنح هذه الشهادة الرفيعة إلى",
+          closing: "لبلوغه مرتبة سامية في الثبات والمواظبة اليومية على الطاعات"
+        };
+      }
+      if (total >= 1000) {
+        return {
+          tierClass: "tier-1000",
+          badge: "💎 شهادة الإتقان والصفوة",
+          title: "شهادة الصفوة في الطاعة",
+          subtitle: "تُمنح هذه الشهادة المميزة إلى",
+          closing: "تقديرًا للاستمرارية العالية والحرص المتواصل على الأوراد والصلوات"
+        };
+      }
+      return {
+        tierClass: "",
+        badge: "🌿 شهادة تقدير وتميّز",
+        title: "المواظبة على الطاعة",
+        subtitle: "تُمنح هذه الشهادة إلى",
+        closing: "تقديرًا لمثابرته وحرصه على المواظبة وإتمامه إنجازًا مميزًا"
+      };
+    }
+
     async function downloadCertificate(name, total) {
       if (!window.html2canvas || !window.jspdf?.jsPDF) {
         return toast("تعذّر تحميل أدوات إنشاء PDF.");
       }
+      const theme = getCertificateTheme(total);
       const stage = $("certificateStage");
-      stage.innerHTML = `<div class="certificate-paper" dir="rtl">
-        <div style="font-size:34px;color:#b58a2b">✦ ✧ ✦</div>
-        <div style="font-size:25px;font-weight:800">شهادة تقدير وتميّز</div>
-        <h2>المواظبة على الطاعة</h2>
-        <div class="cert-copy">تُمنح هذه الشهادة إلى</div>
+      stage.innerHTML = `<div class="certificate-paper ${theme.tierClass}" dir="rtl">
+        <div style="font-size:32px;letter-spacing:6px">✦ ✧ ✦</div>
+        <div style="font-size:23px;font-weight:800">${theme.badge}</div>
+        <h2>${theme.title}</h2>
+        <div class="cert-copy">${theme.subtitle}</div>
         <div class="cert-name">${safe(name)}</div>
-        <div class="cert-copy">تقديرًا لمثابرته وحرصه على المواظبة،<br>وإتمامه إنجازًا مميزًا بحصوله على</div>
+        <div class="cert-copy">${theme.closing}<br>بحصوله على رصيد قدره</div>
         <div class="cert-points">${Number(total).toLocaleString("ar-EG")} نقطة</div>
         <div class="cert-copy">نسأل الله له الثبات والقبول والمزيد من التوفيق</div>
-        <div style="display:flex;justify-content:space-between;margin-top:40px;font-size:18px"><span>التاريخ: ${dateText()}</span><span>🌿 بارك الله فيك 🌿</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:18px"><span>التاريخ: ${dateText()}</span><span>🌿 بارك الله فيك 🌿</span></div>
       </div>`;
       try {
         const canvas = await html2canvas(stage.firstElementChild, { scale: 2, backgroundColor: "#fffdf6", useCORS: true });
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
         pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 297, 210);
-        pdf.save(`شهادة-${name.replace(/[\\/:*?"<>|]/g, "-")}-500-نقطة.pdf`);
+        pdf.save(`شهادة-${name.replace(/[\\/:*?"<>|]/g, "-")}-${total}-نقطة.pdf`);
       } catch (err) { toast("حدث خطأ أثناء إنشاء الشهادة"); }
     }
 
@@ -1280,64 +1496,125 @@
       return [first, first + 1];
     }
 
+    // الأذكار بأسلوب تطبيق المصلي: عدّاد لكل ذكر مع العدد المستهدف
     const ADHKAR = {
       adhkarAfterPrayer: {
         title: "📿 أذكار ما بعد الصلاة المفروضة",
         items: [
-          "أستغفر الله، أستغفر الله، أستغفر الله.",
-          "اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.",
-          "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.",
-          "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن.",
-          "سبحان الله (33 مرة) — الحمد لله (33 مرة) — الله أكبر (33 مرة).",
-          "وتمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير (مرة واحدة).",
-          "قراءة آية الكرسي (مرة واحدة).",
-          "قراءة سورة الإخلاص، وسورة الفلق، وسورة الناس (مرة بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب).",
-          "بعد صلاة الفجر خاصة: اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً."
+          { text: "أستغفر الله، أستغفر الله، أستغفر الله.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.", target: 1, note: "مرة واحدة" },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.", target: 1, note: "مرة واحدة" },
+          { text: "سبحان الله — الحمد لله — الله أكبر", target: 33, note: "33 مرة لكل تسبيحة" },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "تمام المائة" },
+          { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", target: 1, note: "مرة واحدة" },
+          { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 1, note: "مرة بعد كل صلاة (3 مرات بعد الفجر والمغرب)" }
         ]
       },
       adhkarMorning: {
         title: "🌅 أذكار الصباح",
         items: [
-          "قراءة آية الكرسي (مرة واحدة).",
-          "سورة الإخلاص، وسورة الفلق، وسورة الناس (كل سورة 3 مرات).",
-          "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
-          "اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت، وإليك النشور.",
-          "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا (3 مرات).",
-          "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",
-          "سبحان الله وبحمده (100 مرة)."
+          { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", target: 1, note: "مرة واحدة" },
+          { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 3, note: "3 مرات لكل سورة" },
+          { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت، وإليك النشور.", target: 1, note: "مرة واحدة" },
+          { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", target: 3, note: "3 مرات" },
+          { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", target: 1, note: "مرة واحدة" },
+          { text: "سبحان الله وبحمده.", target: 100, note: "100 مرة" }
         ]
       },
       adhkarEvening: {
         title: "🌙 أذكار المساء",
         items: [
-          "قراءة آية الكرسي (مرة واحدة).",
-          "سورة الإخلاص، وسورة الفلق، وسورة الناس (كل سورة 3 مرات).",
-          "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
-          "اللهم بك أمسينا وبك أصبحنا، وبك نحيا وبك نموت، وإليك المصير.",
-          "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا (3 مرات).",
-          "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",
-          "أعوذ بكلمات الله التامات من شر ما خلق (3 مرات)."
+          { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", target: 1, note: "مرة واحدة" },
+          { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 3, note: "3 مرات لكل سورة" },
+          { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم بك أمسينا وبك أصبحنا، وبك نحيا وبك نموت، وإليك المصير.", target: 1, note: "مرة واحدة" },
+          { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", target: 3, note: "3 مرات" },
+          { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", target: 1, note: "مرة واحدة" },
+          { text: "أعوذ بكلمات الله التامات من شر ما خلق.", target: 3, note: "3 مرات" }
         ]
       }
     };
 
     function openDailyWird(key) {
-      const item = ADHKAR[key];
-      $("dailyWirdTitle").textContent = item.title;
-      $("dailyWirdBody").innerHTML = `<ol class="adhkar-list">${item.items.map(x => `<li>${safe(x)}</li>`).join("")}</ol><p class="hint">اقرأ الأذكار بتأنٍ وحضور قلب.</p>`;
-      $("dailyWirdActions").innerHTML = `<button type="button" class="btn" data-close="dailyWirdModal">إغلاق</button><button type="button" class="btn primary" id="completeWirdBtn">أتممت الأذكار (+5 نقاط)</button>`;
-      $("completeWirdBtn").onclick = () => {
-        state[key] = true;
-        $("dailyWirdModal").classList.remove("open");
-        renderCards(); update();
-      };
+      const group = ADHKAR[key];
+      const counts = group.items.map(it => (state[key] ? it.target : 0));
+
+      function drawMusalli() {
+        const doneCount = counts.filter((c, idx) => c >= group.items[idx].target).length;
+        $("dailyWirdTitle").textContent = group.title;
+        $("dailyWirdBody").innerHTML = `
+          <div class="musalli-progress">
+            <span>إنجاز الأذكار: ${doneCount} / ${group.items.length}</span>
+            <span>اضغط على الذكر للعدّ</span>
+          </div>
+          ${group.items.map((it, idx) => {
+            const cur = counts[idx];
+            const isDone = cur >= it.target;
+            return `
+              <div class="dhikr-card ${isDone ? "completed" : ""}">
+                <div class="dhikr-text">${safe(it.text)}</div>
+                <div class="dhikr-note">${safe(it.note)}</div>
+                <div class="dhikr-actions">
+                  <button type="button" class="tasbeeh-btn ${isDone ? "done-btn" : ""}" data-dhikr-idx="${idx}">
+                    <span>${isDone ? "✓ مكتمل" : "سبّح / اقرأ"}</span>
+                    <span>${cur} / ${it.target}</span>
+                  </button>
+                  <button type="button" class="reset-dhikr-btn" data-reset-idx="${idx}" title="تصفير العدّاد">↺</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+
+        $("dailyWirdBody").querySelectorAll("[data-dhikr-idx]").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.dhikrIdx);
+            const maxT = group.items[idx].target;
+            if (counts[idx] < maxT) {
+              counts[idx] += 1;
+              if (alertPrefs.sound) playGentleChime();
+            }
+            drawMusalli();
+          };
+        });
+
+        $("dailyWirdBody").querySelectorAll("[data-reset-idx]").forEach(btn => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.resetIdx);
+            counts[idx] = 0;
+            drawMusalli();
+          };
+        });
+
+        $("dailyWirdActions").innerHTML = `
+          <button type="button" class="btn" id="finishAllDhikrBtn">إكمال الكل تلقائيًا</button>
+          <button type="button" class="btn" data-close="dailyWirdModal">إغلاق</button>
+          <button type="button" class="btn primary" id="completeWirdBtn">اعتماد إتمام الأذكار (+5 نقاط)</button>
+        `;
+
+        $("finishAllDhikrBtn").onclick = () => {
+          group.items.forEach((it, idx) => { counts[idx] = it.target; });
+          drawMusalli();
+        };
+
+        $("completeWirdBtn").onclick = () => {
+          state[key] = true;
+          $("dailyWirdModal").classList.remove("open");
+          renderCards();
+          update();
+          toast("تم تسجيل إتمام الأذكار بنجاح (+5 نقاط)");
+        };
+      }
+
+      drawMusalli();
       $("dailyWirdModal").classList.add("open");
     }
 
     function openQuranPages() {
       const pages = dailyQuranPages();
       $("dailyWirdTitle").textContent = "📖 ورد القرآن اليومي";
-      $("dailyWirdBody").innerHTML = `<p>ورد اليوم موحّد لجميع المشاركين، ويتغير تلقائيًا كل يوم.</p><p><b>الصفحتان المطلوبتان اليوم: ${pages[0]} و${pages[1]}</b></p><div class="quran-pages">${pages.map(n => `<a class="quran-page" href="https://quran.com/page/${n}" target="_blank" rel="noopener">فتح صفحة ${n} من المصحف ↗</a>`).join("")}</div>`;
+      $("dailyWirdBody").innerHTML = `<div class="box"><p>ورد اليوم موحّد لجميع المشاركين، ويتغير تلقائيًا كل يوم.</p><p><b>الصفحتان المطلوبتان اليوم: ${pages[0]} و${pages[1]}</b></p><div class="quran-pages">${pages.map(n => `<a class="quran-page" href="https://quran.com/page/${n}" target="_blank" rel="noopener">فتح صفحة ${n} من المصحف ↗</a>`).join("")}</div></div>`;
       $("dailyWirdActions").innerHTML = `<button type="button" class="btn" data-close="dailyWirdModal">إغلاق</button><button type="button" class="btn primary" id="completeQuranBtn">أتممت قراءة الصفحتين (+25 نقطة)</button>`;
       $("completeQuranBtn").onclick = () => {
         state.quran = true;
@@ -1462,16 +1739,18 @@
 
         const total = getParticipantTotal(name);
         const reachedNow = previousTotal < 500 && total >= 500;
+        const theme = getCertificateTheme(total);
         $("confirmBody").innerHTML = `
           تم حفظ متابعة <b>${safe(name)}</b><hr>
           نقاط اليوم: <b>${m.points}</b><br>
           إجمالي نقاطك: <b>${total}</b><br>
           المخالفات: <b>${m.fine} جنيه</b><br>
           وقت التسجيل: <b>${timeText(rec.submittedAt)}</b><br>
-          ${reachedNow ? `<div style="margin-top:12px;padding:12px;border:1px solid #ebd083;border-radius:10px;background:#fffdf6;color:#0b4632;font-weight:800">🎉 ألف مبروك! وصلت إلى 500 نقطة أو أكثر.</div>` : ""}
+          ${reachedNow ? `<div style="margin-top:12px;padding:12px;border:1px solid #ebd083;border-radius:10px;background:#fffdf6;color:#0b4632;font-weight:800">🎉 ألف مبروك! استحققت شهادة التقدير (${theme.title}).</div>` : ""}
         `;
         const certBtn = $("certificateBtn");
         certBtn.style.display = total >= 500 ? "inline-block" : "none";
+        certBtn.textContent = `🏆 تحميل شهادة ${total >= 2000 ? "الماسي" : total >= 1000 ? "الصفوة" : "التقدير"} PDF`;
         certBtn.onclick = () => downloadCertificate(name, total);
         $("confirmModal").classList.add("open");
       } catch (err) {
@@ -1596,19 +1875,23 @@
       if (closeBtn) $(closeBtn.dataset.close).classList.remove("open");
     });
 
+    $("testAdhanBtn").onclick = () => {
+      triggerAlertNotification("🕌 تجربة نداء الأذان", "الله أكبر، الله أكبر — صوت الأذان يعمل بنجاح.", null, true, "تجربة");
+    };
+
     $("enablePushBtn").onclick = async () => {
       if (!("Notification" in window)) {
         return toast("متصفحك لا يدعم إشعارات النظام");
       }
       if (Notification.permission === "granted") {
         updateNotifPermissionLabel();
-        return triggerAlertNotification("🔔 إشعارات الجهاز مفعّلة", "ستصلك التنبيهات في وقتها المحدد.");
+        return triggerAlertNotification("🔔 إشعارات الجهاز مفعّلة", "ستصلك التنبيهات والأذان في وقتها المحدد.");
       }
       try {
         const perm = await Notification.requestPermission();
         updateNotifPermissionLabel();
         if (perm === "granted") {
-          triggerAlertNotification("🔔 تم تفعيل إشعارات الجهاز", "سيتم تنبيهك بمواعيد الصلاة والتذكيرات اليومية.");
+          triggerAlertNotification("🔔 تم تفعيل إشعارات الجهاز", "سيتم تنبيهك بمواعيد الأذان والتذكيرات اليومية.");
         } else {
           toast("لم يتم منح إذن إشعارات النظام؛ التنبيهات الداخلية مستمرة.");
         }
@@ -1627,7 +1910,7 @@
       alertPrefs.prayer = !alertPrefs.prayer;
       saveAlertPrefs();
       syncAlertButtons();
-      toast(alertPrefs.prayer ? "تم تفعيل تنبيهات مواقيت الصلاة" : "تم إيقاف تنبيهات مواقيت الصلاة");
+      toast(alertPrefs.prayer ? "تم تفعيل الأذان ومواقيت الصلاة" : "تم إيقاف الأذان ومواقيت الصلاة");
     };
 
     $("toggleDailyReminder").onclick = () => {
@@ -1649,7 +1932,7 @@
       saveAlertPrefs();
       syncAlertButtons();
       if (alertPrefs.sound) playGentleChime();
-      toast(alertPrefs.sound ? "تم تفعيل صوت التنبيه" : "تم كتم صوت التنبيه");
+      toast(alertPrefs.sound ? "تم تفعيل صوت الأذان والتنبيه" : "تم كتم صوت الأذان والتنبيه");
     };
 
     loadAlertState();
@@ -1676,4 +1959,3 @@
   </script>
 </body>
 </html>
-```
