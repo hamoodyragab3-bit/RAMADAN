@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="7OH2B5bloTjYjT4KbxbX9-ovZ3c7XvijlaZW_UV_vGU" />
-  <meta name="description" content="تطبيق المواظبة على الطاعة: متابعة الصلوات، ورد القرآن اليومي، أذكار الصباح والمساء وأذكار ما بعد الصلاة، مواقيت الصلاة لدمياط، والعد التنازلي لرمضان.">
+  <meta name="description" content="تطبيق المواظبة على الطاعة: متابعة الصلوات، المصحف والورد اليومي، أذكار الصباح والمساء وأذكار ما بعد الصلاة، مواقيت الصلاة لدمياط، والعد التنازلي لرمضان.">
   <title>RAMADAN — المواظبة على الطاعة</title>
   <meta name="theme-color" content="#0b4632">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -185,6 +185,38 @@
       font-size: 12px;
     }
     .insight-box b { color: var(--green); display: block; margin-bottom: 3px; font-size: 12.5px; }
+    .mushaf-card {
+      background: linear-gradient(145deg, #fffdf6, #f5fbf8);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .mushaf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .mushaf-head b { color: var(--green); font-size: 13.5px; }
+    .mushaf-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .mushaf-input {
+      width: 110px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      font: 700 13px 'Cairo', sans-serif;
+      color: var(--txt);
+    }
     .prog-track {
       width: 100%;
       height: 8px;
@@ -322,6 +354,10 @@
       border-radius: 9px;
       cursor: pointer;
       color: var(--txt);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .primary { background: var(--green); color: #fff; border-color: var(--green); }
     .danger { color: var(--red); background: #fff6f5; border-color: #efc4c0; }
@@ -369,7 +405,6 @@
     .mcard h3 { margin: 0 0 10px; color: var(--green); }
     .mfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
 
-    /* بطاقات الأذكار بأسلوب المصلي مع عدّاد تفاعلي */
     .musalli-progress {
       display: flex;
       justify-content: space-between;
@@ -572,7 +607,6 @@
     }
     .alert-dismiss:hover { background: #fee4e2; color: var(--red); }
 
-    /* تصاميم متعددة ومتجددة لشهادات التقدير حسب مستوى النقاط */
     .certificate-stage { position: fixed; left: -10000px; top: 0; width: 1100px; height: 780px; padding: 32px; background: #fffdf6; }
     .certificate-paper {
       height: 100%;
@@ -605,24 +639,36 @@
     .certificate-paper .cert-points { display: inline-block; margin: 16px; padding: 10px 34px; border: 2px solid #ebd083; border-radius: 18px; font-size: 28px; font-weight: 800; }
 
     .dhikr-mini-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      flex-wrap: wrap;
       margin: 10px 0 12px;
     }
     .dhikr-mini-btn {
-      flex: 1;
-      min-width: 140px;
+      width: 100%;
       border: 1.5px solid #cce8db;
       background: #f5fcf8;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 10px;
       font: 700 12px 'Cairo', sans-serif;
       color: var(--green);
       cursor: pointer;
       display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: flex-start;
+    }
+    .dhikr-mini-top {
+      width: 100%;
+      display: flex;
       justify-content: space-between;
       align-items: center;
+      font-weight: 800;
+    }
+    .dhikr-mini-sub {
+      font-size: 10.5px;
+      color: var(--mut);
+      font-weight: 700;
     }
     .dhikr-mini-btn:active { transform: scale(0.98); }
     .broadcast-banner {
@@ -735,19 +781,19 @@
             <button type="button" class="btn" id="clearAlertsBtn">مسح الكل</button>
           </div>
         </div>
-        <div id="notifPermissionStatus" class="location-note">تنبيهات داخل التطبيق والأذان عند كل صلاة مفعّلة تلقائيًا.</div>
+        <div id="notifPermissionStatus" class="location-note">تنبيهات داخل التطبيق وصوت الأذان عند كل صلاة مفعّلان تلقائيًا.</div>
         <div class="alerts-controls">
           <button type="button" class="alert-toggle-chip active" id="togglePrayerAlerts">🕌 الأذان ومواقيت الصلاة</button>
           <button type="button" class="alert-toggle-chip active" id="toggleIqamaAlert">⏱️ تنبيه بعد الأذان (10 د)</button>
           <button type="button" class="alert-toggle-chip active" id="toggleDailyReminder">📝 تذكير التسجيل اليومي</button>
-          <button type="button" class="alert-toggle-chip active" id="toggleWirdReminder">📖 الأذكار والقرآن</button>
+          <button type="button" class="alert-toggle-chip active" id="toggleWirdReminder">📖 الأذكار والمصحف</button>
           <button type="button" class="alert-toggle-chip active" id="toggleSoundChime">🔊 صوت الأذان والتنبيه</button>
         </div>
         <div class="alert-feed" id="alertFeed">
           <div class="alert-item">
             <div>
               <b>مرحبًا بك في مركز التنبيهات</b>
-              <span>ستصلك هنا تنبيهات الأذان عند كل صلاة، وتذكير تسجيل المتابعة اليومية، والأذكار والورد.</span>
+              <span>ستصلك هنا تنبيهات الأذان عند كل صلاة، وتذكير تسجيل المتابعة اليومية، والأذكار والمصحف.</span>
               <small>الآن</small>
             </div>
           </div>
@@ -767,7 +813,24 @@
           </div>
         </div>
 
-        <!-- التحدي الأسبوعي + مقارنة الأسبوع + ختمة القرآن -->
+        <!-- مصباح الطاعة اليومي + إنجاز اليوم -->
+        <div class="insight-box" style="margin-bottom:12px;background:#fffdf6;border-color:var(--gold)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b>✨ مصباح الطاعة اليومي</b>
+            <button type="button" class="link-btn" id="nextLampTipBtn">تحديث الفائدة</button>
+          </div>
+          <span id="dailyLampText"></span>
+        </div>
+
+        <div class="insight-box" style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b>⚡ نسبة إنجاز اليوم</b>
+            <span id="todayCompletionPct" style="font-weight:800;color:var(--green)">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="todayCompletionBar" style="width:0%"></div></div>
+        </div>
+
+        <!-- التحدي الأسبوعي + مقارنة الأسبوع -->
         <div class="insight-grid">
           <div class="insight-box" id="weeklyChallengeBox">
             <b>🎯 تحدي الأسبوع</b>
@@ -780,15 +843,18 @@
           </div>
         </div>
 
-        <div class="insight-box" style="margin-bottom:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-            <b>📘 متابعة الختمة الشخصية</b>
-            <select id="khatmaJuzSelect" class="btn" style="padding:3px 8px">
-              ${Array.from({length: 30}, (_, i) => `<option value="${i+1}">الجزء ${i+1}</option>`).join("")}
-            </select>
+        <!-- قسم المصحف الشريف بديل متابعة الختمة -->
+        <div class="mushaf-card">
+          <div class="mushaf-head">
+            <b>📖 المصحف الشريف</b>
+            <span id="mushafTodayPages" style="font-size:11.5px;font-weight:700;color:var(--mid)"></span>
           </div>
-          <span id="khatmaProgressLabel">الجزء 1 من 30 (3%)</span>
-          <div class="prog-track"><div class="prog-fill" id="khatmaBar" style="width:3.3%"></div></div>
+          <div style="font-size:12px;color:var(--mut)">افتح ورد اليوم مباشرة أو انتقل إلى أي صفحة في المصحف (1 - 604).</div>
+          <div class="mushaf-controls">
+            <input type="number" min="1" max="604" id="mushafPageInput" class="mushaf-input" placeholder="صفحة (1-604)" value="1">
+            <a id="goMushafPageLink" href="https://quran.com/page/1" target="_blank" rel="noopener" class="btn primary">فتح الصفحة ↗</a>
+            <button type="button" class="btn" id="openDailyWirdFromMushafBtn">ورد اليوم</button>
+          </div>
         </div>
 
         <div class="insight-grid">
@@ -801,14 +867,22 @@
             <span id="focusPrayerText">كل صلواتك وأورادك ممتازة حتى الآن.</span>
           </div>
         </div>
+
+        <!-- عدّاد الاستغفار والصلاة على النبي ﷺ (كل 100 = 10 نقاط) -->
         <div class="dhikr-mini-bar">
           <button type="button" class="dhikr-mini-btn" id="istighfarBtn">
-            <span>🤲 أستغفر الله</span>
-            <span id="istighfarCount">0</span>
+            <span class="dhikr-mini-top">
+              <span>🤲 أستغفر الله</span>
+              <span id="istighfarCount">0</span>
+            </span>
+            <span class="dhikr-mini-sub" id="istighfarBonusNote">كل 100 = +10 نقاط (0 مكتمل)</span>
           </button>
           <button type="button" class="dhikr-mini-btn" id="salawatBtn">
-            <span>ﷺ صلِّ على النبي</span>
-            <span id="salawatCount">0</span>
+            <span class="dhikr-mini-top">
+              <span>ﷺ صلِّ على النبي</span>
+              <span id="salawatCount">0</span>
+            </span>
+            <span class="dhikr-mini-sub" id="salawatBonusNote">كل 100 = +10 نقاط (0 مكتمل)</span>
           </button>
         </div>
 
@@ -832,7 +906,7 @@
           <small>يمكن تعديل تسجيل اليوم بإعادة الحفظ</small>
         </button>
 
-        <div class="rules">الفجر: ١٥ نقطة أو ٥ جنيه مخالفة | باقي الصلوات: ١٠ نقاط أو ٢ جنيه | القرآن: ٢٥ نقطة أو ٢ جنيه</div>
+        <div class="rules">الفجر: ١٥ نقطة أو ٥ جنيه مخالفة | باقي الصلوات: ١٠ نقاط أو ٢ جنيه | القرآن: ٢٥ نقطة أو ٢ جنيه | كل ١٠٠ استغفار أو صلاة على النبي: +١٠ نقاط</div>
 
         <div class="label"><span>🏆 لوحة الصدارة</span><span class="hint">حسب إجمالي النقاط</span></div>
         <div class="twrap">
@@ -963,8 +1037,8 @@
       <div class="field">
         <label for="adhanVoiceSelect">نوع نداء الأذان</label>
         <select id="adhanVoiceSelect" class="name">
-          <option value="chime">نغمة مقام هادئة مدمجة</option>
-          <option value="custom_url">ملف صوتي مخصص (MP3 / رابط صوتي)</option>
+          <option value="adhan_synth">نداء أذان مدمج (تكبير ومقام هادئ)</option>
+          <option value="custom_url">ملف صوتي مخصص للأذان (MP3 / رابط صوتي)</option>
         </select>
       </div>
       <div class="field" id="customAudioField" style="display:none">
@@ -1041,8 +1115,10 @@
     const ALERT_PREFS_KEY = "muwazaba_alert_prefs_v1";
     const ALERT_FIRED_KEY = "muwazaba_alert_fired_v1";
     const ADHAN_CFG_KEY = "muwazaba_adhan_cfg_v1";
-    const KHATMA_KEY = "muwazaba_khatma_juz_v1";
+    const MUSHAF_PAGE_KEY = "muwazaba_mushaf_page_v1";
     const NIGHT_DHIKR_KEY = "muwazaba_night_dhikr_v1";
+    const MINI_DHIKR_KEY = "muwazaba_mini_dhikr_v1";
+    const BROADCAST_KEY = "muwazaba_broadcast_v1";
 
     const PRAYERS = [
       { key: "fajr", label: "صلاة الفجر", icon: "🌅", points: 15, fine: 5 },
@@ -1052,6 +1128,14 @@
       { key: "maghrib", label: "صلاة المغرب", icon: "🌇", points: 10, fine: 2 },
       { key: "isha", label: "صلاة العشاء", icon: "🌙", points: 10, fine: 2 }
     ];
+
+    const LAMP_TIPS = [
+      "قليل دائم خير من كثير منقطع؛ حافظ على ما يثبت قلبك كل يوم.",
+      "ركعتان في جوف الليل أو قبل الفجر تفتحان أبواب السكينة والبركة.",
+      "اجعل لسانك رطبًا بالاستغفار والصلاة على النبي ﷺ في أوقات الانتظار.",
+      "صفحتان من المصحف يوميًا تبني علاقة دائمة بكتاب الله دون إرهاق."
+    ];
+    let lampTipIndex = 0;
 
     let allLogs = [];
     let allUsers = [];
@@ -1067,16 +1151,17 @@
       fastMonday: false,
       fastThursday: false,
       fastWhiteDays: false,
-      sunnahRawatib: false,
+      qiyamNight: false,
       duhaPrayer: false,
-      note: '',
-      group: 'عامة',
+      note: "",
+      group: "عامة",
       admin: false
     };
 
     const $ = id => document.getElementById(id);
     const safe = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const slugName = n => encodeURIComponent(n.trim().toLowerCase().replace(/\s+/g, "_"));
+    const normName = n => (n || "").trim().replace(/\s+/g, " ");
+    const slugName = n => encodeURIComponent(normName(n).toLowerCase().replace(/\s+/g, "_"));
 
     function today() {
       const d = new Date();
@@ -1121,6 +1206,56 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    function loadMiniDhikr() {
+      let data = { date: today(), istighfar: 0, salawat: 0 };
+      try {
+        const saved = JSON.parse(localStorage.getItem(MINI_DHIKR_KEY) || "null");
+        if (saved && saved.date === today()) {
+          data = {
+            date: today(),
+            istighfar: Number(saved.istighfar) || 0,
+            salawat: Number(saved.salawat) || 0
+          };
+        }
+      } catch (e) {}
+      renderMiniDhikrUI(data);
+      return data;
+    }
+
+    function getMiniDhikrBonusPoints(data = loadMiniDhikr()) {
+      const iHundreds = Math.floor((Number(data.istighfar) || 0) / 100);
+      const sHundreds = Math.floor((Number(data.salawat) || 0) / 100);
+      return (iHundreds + sHundreds) * 10;
+    }
+
+    function renderMiniDhikrUI(data) {
+      const iCount = Number(data.istighfar) || 0;
+      const sCount = Number(data.salawat) || 0;
+      const iHundreds = Math.floor(iCount / 100);
+      const sHundreds = Math.floor(sCount / 100);
+
+      if ($("istighfarCount")) $("istighfarCount").textContent = String(iCount);
+      if ($("salawatCount")) $("salawatCount").textContent = String(sCount);
+      if ($("istighfarBonusNote")) {
+        $("istighfarBonusNote").textContent = `كل 100 = +10 نقاط (${iHundreds}×10 = +${iHundreds * 10})`;
+      }
+      if ($("salawatBonusNote")) {
+        $("salawatBonusNote").textContent = `كل 100 = +10 نقاط (${sHundreds}×10 = +${sHundreds * 10})`;
+      }
+    }
+
+    function saveMiniDhikr(data, kind = "") {
+      const prevBonus = getMiniDhikrBonusPoints();
+      try { localStorage.setItem(MINI_DHIKR_KEY, JSON.stringify(data)); } catch (e) {}
+      renderMiniDhikrUI(data);
+      const nextBonus = getMiniDhikrBonusPoints(data);
+      if (nextBonus > prevBonus) {
+        const label = kind === "istighfar" ? "الاستغفار" : "الصلاة على النبي ﷺ";
+        toast(`🎉 أحسنت! أتممت 100 من ${label} وحصلت على +10 نقاط`);
+      }
+      update();
+    }
+
     let alertPrefs = {
       prayer: true,
       iqama: true,
@@ -1129,7 +1264,7 @@
       sound: true
     };
     let adhanCfg = {
-      mode: "chime",
+      mode: "adhan_synth",
       url: "",
       mutedPrayers: {}
     };
@@ -1188,33 +1323,36 @@
       playSynthAdhan();
     }
 
+    // نداء أذان متدرج بمقام هادئ (حجازي/بياتي مبسط) لتنبيه الصلاة
     function playSynthAdhan() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const notes = [
-          { f: 293.66, d: 0.45 },
-          { f: 392.00, d: 0.55 },
-          { f: 440.00, d: 0.50 },
-          { f: 392.00, d: 0.65 },
-          { f: 329.63, d: 0.55 },
-          { f: 392.00, d: 0.85 }
+        const phrase = [
+          { f: 293.66, d: 0.42 }, // رة
+          { f: 392.00, d: 0.52 }, // صول
+          { f: 440.00, d: 0.46 }, // لا
+          { f: 466.16, d: 0.58 }, // سي بيمول (حجاز)
+          { f: 440.00, d: 0.45 }, // لا
+          { f: 392.00, d: 0.65 }, // صول
+          { f: 329.63, d: 0.48 }, // مي
+          { f: 293.66, d: 0.85 }  // رة قرار
         ];
         let offset = 0.05;
-        notes.forEach(n => {
+        phrase.forEach(n => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "triangle";
           osc.frequency.setValueAtTime(n.f, ctx.currentTime + offset);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + offset + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + n.d);
+          gain.gain.setValueAtTime(0.0008, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.13, ctx.currentTime + offset + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + offset + n.d);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(ctx.currentTime + offset);
-          osc.stop(ctx.currentTime + offset + n.d + 0.02);
-          offset += n.d + 0.08;
+          osc.stop(ctx.currentTime + offset + n.d + 0.03);
+          offset += n.d + 0.07;
         });
       } catch (e) {}
     }
@@ -1246,7 +1384,7 @@
       const feed = $("alertFeed");
       if (!feed) return;
       if (!inAppAlerts.length) {
-        feed.innerHTML = `<div class="alert-item"><div><b>لا توجد تنبيهات نشطة حاليًا</b><span>سننبّهك تلقائيًا بالأذان عند دخول كل صلاة وعند مواعيد الأذكار والتسجيل.</span><small>${timeText(new Date())}</small></div></div>`;
+        feed.innerHTML = `<div class="alert-item"><div><b>لا توجد تنبيهات نشطة حاليًا</b><span>سننبّهك بالأذان عند دخول كل صلاة وعند مواعيد الأذكار والمصحف والتسجيل.</span><small>${timeText(new Date())}</small></div></div>`;
         return;
       }
       feed.innerHTML = inAppAlerts.map(item => `
@@ -1308,15 +1446,15 @@
       const el = $("notifPermissionStatus");
       if (!el) return;
       if (!("Notification" in window)) {
-        el.textContent = "المتصفح لا يدعم إشعارات النظام؛ التنبيهات والأذان الداخلي مفعّلان بالكامل.";
+        el.textContent = "المتصفح لا يدعم إشعارات النظام؛ صوت الأذان والتنبيهات الداخلية مفعّلان بالكامل.";
         return;
       }
       if (Notification.permission === "granted") {
-        el.textContent = "إشعارات الجهاز والأذان عند كل صلاة مفعّلان بنجاح.";
+        el.textContent = "إشعارات الجهاز وصوت الأذان عند كل صلاة مفعّلان بنجاح.";
       } else if (Notification.permission === "denied") {
-        el.textContent = "إذن إشعارات المتصفح مرفوض حاليًا؛ التنبيهات والأذان الداخلي يعملان تلقائيًا.";
+        el.textContent = "إذن إشعارات المتصفح مرفوض حاليًا؛ صوت الأذان والتنبيهات الداخلية يعملان تلقائيًا.";
       } else {
-        el.textContent = "الأذان والتنبيهات الداخلية مفعّلة؛ اضغط «تفعيل إشعارات الجهاز» للسماح بإشعارات النظام.";
+        el.textContent = "صوت الأذان والتنبيهات الداخلية مفعّلان؛ اضغط «تفعيل إشعارات الجهاز» للسماح بإشعارات النظام.";
       }
     }
 
@@ -1368,8 +1506,8 @@
       }
 
       if (alertPrefs.daily && currentUser && hour >= 20) {
-        const clean = currentUser.name.trim().toLowerCase();
-        const alreadyLoggedToday = allLogs.some(r => r.date === dStr && (r.name || "").trim().toLowerCase() === clean);
+        const clean = normName(currentUser.name).toLowerCase();
+        const alreadyLoggedToday = allLogs.some(r => r.date === dStr && normName(r.name).toLowerCase() === clean);
         if (!alreadyLoggedToday) {
           triggerAlertNotification(
             "📝 تذكير بتسجيل المتابعة اليومية",
@@ -1391,8 +1529,8 @@
         }
         if (hour >= 16 && hour <= 22 && (!state.adhkarEvening || !state.quran)) {
           triggerAlertNotification(
-            "📖 تذكير بالأذكار وورد القرآن",
-            "لا تنسَ ورد القرآن اليومي (+25 نقطة) وأذكار المساء (+5 نقاط).",
+            "📖 تذكير بالأذكار وورد المصحف",
+            "لا تنسَ ورد المصحف اليومي (+25 نقطة) وأذكار المساء (+5 نقاط).",
             `wird_evening_${dStr}`,
             false
           );
@@ -1409,8 +1547,8 @@
     $("tabRegister").onclick = () => {
       $("tabRegister").classList.add("active");
       $("tabLogin").classList.remove("active");
-      $("registerForm").style.display = "block";
       $("loginForm").style.display = "none";
+      $("registerForm").style.display = "block";
     };
 
     $("openRecoverBtn").onclick = () => {
@@ -1421,7 +1559,7 @@
     };
 
     $("doRecoverPassBtn").onclick = async () => {
-      const name = $("recName").value.trim();
+      const name = normName($("recName").value);
       const email = $("recEmail").value.trim().toLowerCase();
       const nextPass = $("recNewPass").value.trim();
       if (!name || !email || nextPass.length < 4) {
@@ -1435,7 +1573,7 @@
         if ((data.email || "").trim().toLowerCase() !== email) {
           return toast("البريد الإلكتروني غير مطابق للحساب المسجل");
         }
-        await setDoc(ref, { ...data, password: nextPass, recoveredAt: new Date().toISOString() });
+        await setDoc(ref, { ...data, name, password: nextPass, recoveredAt: new Date().toISOString() });
         $("recoverPassModal").classList.remove("open");
         toast("تم تعيين كلمة المرور الجديدة، يمكنك تسجيل الدخول الآن");
       } catch (err) {
@@ -1444,9 +1582,9 @@
     };
 
     function loadExisting() {
-      const cleanName = state.name.trim().toLowerCase();
+      const cleanName = normName(state.name).toLowerCase();
       if (!cleanName) return;
-      const found = allLogs.find(x => x.date === today() && (x.name || "").trim().toLowerCase() === cleanName);
+      const found = allLogs.find(x => x.date === today() && normName(x.name).toLowerCase() === cleanName);
       if (found) {
         state.prayers = { ...(found.prayers || {}) };
         state.quran = !!found.quran;
@@ -1456,10 +1594,10 @@
         state.fastMonday = !!found.fastMonday;
         state.fastThursday = !!found.fastThursday;
         state.fastWhiteDays = !!found.fastWhiteDays;
-        state.sunnahRawatib = !!found.sunnahRawatib;
+        state.qiyamNight = !!(found.qiyamNight ?? found.sunnahRawatib);
         state.duhaPrayer = !!found.duhaPrayer;
-        state.note = found.note || '';
-        if ($('dailyNoteInput')) $('dailyNoteInput').value = state.note;
+        state.note = found.note || "";
+        if ($("dailyNoteInput")) $("dailyNoteInput").value = state.note;
       } else {
         state.prayers = {};
         state.quran = false;
@@ -1469,54 +1607,82 @@
         state.fastMonday = false;
         state.fastThursday = false;
         state.fastWhiteDays = false;
-        state.sunnahRawatib = false;
+        state.qiyamNight = false;
         state.duhaPrayer = false;
-        state.note = '';
-        if ($('dailyNoteInput')) $('dailyNoteInput').value = '';
+        state.note = "";
+        if ($("dailyNoteInput")) $("dailyNoteInput").value = "";
+      }
+    }
+
+    function renderLampTip() {
+      if ($("dailyLampText")) {
+        $("dailyLampText").textContent = LAMP_TIPS[lampTipIndex % LAMP_TIPS.length];
+      }
+    }
+
+    if ($("nextLampTipBtn")) {
+      $("nextLampTipBtn").onclick = () => {
+        lampTipIndex = (lampTipIndex + 1) % LAMP_TIPS.length;
+        renderLampTip();
+      };
+    }
+
+    function initMushafSection() {
+      const pages = dailyQuranPages();
+      if ($("mushafTodayPages")) {
+        $("mushafTodayPages").textContent = `ورد اليوم: ص ${pages[0]} و ص ${pages[1]}`;
+      }
+      let savedPage = pages[0];
+      try {
+        const p = Number(localStorage.getItem(MUSHAF_PAGE_KEY));
+        if (p >= 1 && p <= 604) savedPage = p;
+      } catch (e) {}
+
+      const input = $("mushafPageInput");
+      const link = $("goMushafPageLink");
+      const syncPageLink = () => {
+        let num = Number(input?.value || savedPage);
+        if (!Number.isFinite(num) || num < 1) num = 1;
+        if (num > 604) num = 604;
+        if (input) input.value = String(num);
+        if (link) link.href = `https://quran.com/page/${num}`;
+        try { localStorage.setItem(MUSHAF_PAGE_KEY, String(num)); } catch (e) {}
+      };
+      if (input) {
+        input.value = String(savedPage);
+        input.oninput = syncPageLink;
+      }
+      syncPageLink();
+
+      if ($("openDailyWirdFromMushafBtn")) {
+        $("openDailyWirdFromMushafBtn").onclick = openQuranPages;
       }
     }
 
     function enterApp(user) {
-      currentUser = user;
-      state.name = user.name;
-      try { localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user)); } catch (e) {}
+      const cleanUser = { ...user, name: normName(user.name) };
+      currentUser = cleanUser;
+      state.name = cleanUser.name;
+      try { localStorage.setItem(USER_SESSION_KEY, JSON.stringify(cleanUser)); } catch (e) {}
       $("authView").style.display = "none";
       $("mainContent").classList.remove("app-hidden");
       $("userLogoutTop").style.display = "inline-block";
       $("userPassBtn").style.display = "inline-block";
-      $("welcomeName").textContent = user.name;
+      $("welcomeName").textContent = cleanUser.name;
       loadExisting();
+      renderLampTip();
       renderCards();
       update();
       updateStreakAndBadges();
       updateWeeklyInsights();
       updateStabilityAndFocus();
-      initKhatmaTracker();
-    }
-
-    function initKhatmaTracker() {
-      let juz = 1;
-      try { juz = Number(localStorage.getItem(KHATMA_KEY) || "1") || 1; } catch (e) {}
-      juz = Math.min(30, Math.max(1, juz));
-      $("khatmaJuzSelect").value = String(juz);
-      renderKhatmaBar(juz);
-      $("khatmaJuzSelect").onchange = () => {
-        const val = Number($("khatmaJuzSelect").value) || 1;
-        try { localStorage.setItem(KHATMA_KEY, String(val)); } catch (e) {}
-        renderKhatmaBar(val);
-      };
-    }
-
-    function renderKhatmaBar(juz) {
-      const pct = Math.round((juz / 30) * 100);
-      $("khatmaProgressLabel").textContent = `الجزء ${juz} من 30 (${pct}%)`;
-      $("khatmaBar").style.width = `${Math.max(4, pct)}%`;
+      initMushafSection();
     }
 
     function updateWeeklyInsights() {
       if (!currentUser) return;
-      const clean = currentUser.name.trim().toLowerCase();
-      const userRows = allLogs.filter(r => (r.name || "").trim().toLowerCase() === clean);
+      const clean = normName(currentUser.name).toLowerCase();
+      const userRows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
       const now = new Date();
       const startOfThisWeek = new Date(now);
       startOfThisWeek.setHours(0, 0, 0, 0);
@@ -1595,7 +1761,7 @@
     };
 
     $("doRegisterBtn").onclick = async () => {
-      const name = $("regName").value.trim();
+      const name = normName($("regName").value);
       const phone = $("regPhone").value.trim();
       const email = $("regEmail").value.trim();
       const password = $("regPass").value.trim();
@@ -1626,7 +1792,7 @@
     };
 
     $("doLoginBtn").onclick = async () => {
-      const name = $("loginName").value.trim();
+      const name = normName($("loginName").value);
       const password = $("loginPass").value.trim();
       if (!name || !password) return toast("أدخل الاسم وكلمة المرور");
       const btn = $("doLoginBtn");
@@ -1638,8 +1804,8 @@
         if (!snap.exists()) return toast("لا يوجد حساب بهذا الاسم");
         const data = snap.data();
         if (data.password !== password) return toast("كلمة المرور غير صحيحة");
-        enterApp({ name: data.name, phone: data.phone, email: data.email });
-        toast("أهلاً بعودتك، " + data.name);
+        enterApp({ name: normName(data.name || name), phone: data.phone, email: data.email });
+        toast("أهلاً بعودتك، " + (data.name || name));
       } catch (err) {
         console.error(err);
         toast("تعذّر تسجيل الدخول، تحقق من الاتصال");
@@ -1650,8 +1816,8 @@
     };
 
     function getStreak(name) {
-      const clean = (name || "").trim().toLowerCase();
-      const dates = [...new Set(allLogs.filter(r => (r.name || "").trim().toLowerCase() === clean).map(r => r.date))].sort().reverse();
+      const clean = normName(name).toLowerCase();
+      const dates = [...new Set(allLogs.filter(r => normName(r.name).toLowerCase() === clean).map(r => r.date))].sort().reverse();
       if (!dates.length) return 0;
       let streak = 0;
       let cursor = new Date();
@@ -1703,7 +1869,7 @@
         const isMuted = !!adhanCfg.mutedPrayers?.[key];
         return `<div class="prayer-time">
           <b>${label}</b>${safe(to12Hour(value))}
-          <div><button type="button" class="mute-prayer-mini ${isMuted ? "muted" : ""}" data-mute-prayer="${key}">${isMuted ? "🔇 مكتوم" : "🔔 صوت"}</button></div>
+          <div><button type="button" class="mute-prayer-mini ${isMuted ? "muted" : ""}" data-mute-prayer="${key}">${isMuted ? "🔇 مكتوم" : "🔔 أذان"}</button></div>
         </div>`;
       }).join("");
 
@@ -1784,8 +1950,8 @@
     }
 
     function getParticipantTotal(name) {
-      const clean = (name || "").trim().toLowerCase();
-      return allLogs.filter(r => (r.name || "").trim().toLowerCase() === clean)
+      const clean = normName(name).toLowerCase();
+      return allLogs.filter(r => normName(r.name).toLowerCase() === clean)
         .reduce((sum, r) => sum + (Number(r.points) || 0), 0);
     }
 
@@ -1857,9 +2023,14 @@
       if (x.fastMonday) points += 20;
       if (x.fastThursday) points += 20;
       if (x.fastWhiteDays) points += 20;
-      if (x.sunnahRawatib) points += 10;
+      if (x.qiyamNight) points += 10;
       if (x.duhaPrayer) points += 10;
-      return { points, fine, miss };
+
+      const miniData = loadMiniDhikr();
+      const miniBonus = getMiniDhikrBonusPoints(miniData);
+      points += miniBonus;
+
+      return { points, fine, miss, miniBonus, miniData };
     }
 
     function getEncouragementMessage(m) {
@@ -1899,45 +2070,60 @@
       const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const dayIndex = Math.floor((todayLocal - start) / 86400000);
       const cycleDay = ((dayIndex % 302) + 302) % 302;
-      const first = cycleDay * 2 + 1;
-      return [first, first + 1];
+      const first = Math.min(603, cycleDay * 2 + 1);
+      const second = Math.min(604, first + 1);
+      return [first, second];
     }
 
     const ADHKAR = {
       adhkarAfterPrayer: {
-        title: "📿 أذكار ما بعد الصلاة المفروضة",
+        title: "📿 أذكار ما بعد الصلاة المفروضة الكاملة",
         items: [
-          { text: "أستغفر الله، أستغفر الله، أستغفر الله.", target: 1, note: "مرة واحدة" },
+          { text: "أستغفر الله، أستغفر الله، أستغفر الله.", target: 3, note: "3 مرات" },
           { text: "اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.", target: 1, note: "مرة واحدة" },
           { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.", target: 1, note: "مرة واحدة" },
-          { text: "سبحان الله — الحمد لله — الله أكبر", target: 33, note: "33 مرة لكل تسبيحة" },
+          { text: "لا حول ولا قوة إلا بالله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون.", target: 1, note: "مرة واحدة" },
+          { text: "سبحان الله", target: 33, note: "33 مرة" },
+          { text: "الحمد لله", target: 33, note: "33 مرة" },
+          { text: "الله أكبر", target: 33, note: "33 مرة" },
           { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "تمام المائة" },
-          { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", target: 1, note: "مرة واحدة" },
-          { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 1, note: "مرة بعد كل صلاة (3 مرات بعد الفجر والمغرب)" }
+          { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", target: 1, note: "مرة بعد كل صلاة" },
+          { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 1, note: "مرة بعد كل صلاة (3 مرات بعد الفجر والمغرب)" },
+          { text: "اللهم أعني على ذكرك وشكرك وحسن عبادتك.", target: 1, note: "مرة واحدة" }
         ]
       },
       adhkarMorning: {
-        title: "🌅 أذكار الصباح",
+        title: "🌅 أذكار الصباح الكاملة",
         items: [
           { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", target: 1, note: "مرة واحدة" },
           { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 3, note: "3 مرات لكل سورة" },
-          { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "مرة واحدة" },
+          { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده.", target: 1, note: "مرة واحدة" },
           { text: "اللهم بك أصبحنا وبك أمسينا، وبك نحيا وبك نموت، وإليك النشور.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", target: 1, note: "سيد الاستغفار — مرة واحدة" },
           { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", target: 3, note: "3 مرات" },
-          { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", target: 3, note: "3 مرات" },
+          { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", target: 3, note: "3 مرات" },
+          { text: "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", target: 1, note: "مرة واحدة" },
+          { text: "سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", target: 3, note: "3 مرات" },
           { text: "سبحان الله وبحمده.", target: 100, note: "100 مرة" }
         ]
       },
       adhkarEvening: {
-        title: "🌙 أذكار المساء",
+        title: "🌙 أذكار المساء الكاملة",
         items: [
           { text: "آية الكرسي: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...", target: 1, note: "مرة واحدة" },
           { text: "سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: 3, note: "3 مرات لكل سورة" },
-          { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1, note: "مرة واحدة" },
+          { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها.", target: 1, note: "مرة واحدة" },
           { text: "اللهم بك أمسينا وبك أصبحنا، وبك نحيا وبك نموت، وإليك المصير.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", target: 1, note: "سيد الاستغفار — مرة واحدة" },
           { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", target: 3, note: "3 مرات" },
-          { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", target: 1, note: "مرة واحدة" },
-          { text: "أعوذ بكلمات الله التامات من شر ما خلق.", target: 3, note: "3 مرات" }
+          { text: "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.", target: 1, note: "مرة واحدة" },
+          { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", target: 3, note: "3 مرات" },
+          { text: "أعوذ بكلمات الله التامات من شر ما خلق.", target: 3, note: "3 مرات" },
+          { text: "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", target: 1, note: "مرة واحدة" },
+          { text: "اللهم صل وسلم على نبينا محمد.", target: 10, note: "10 مرات" },
+          { text: "سبحان الله وبحمده.", target: 100, note: "100 مرة" }
         ]
       }
     };
@@ -2035,7 +2221,7 @@
     function openQuranPages() {
       const pages = dailyQuranPages();
       $("dailyWirdCard").classList.remove("night-mode");
-      $("dailyWirdTitle").textContent = "📖 ورد القرآن اليومي";
+      $("dailyWirdTitle").textContent = "📖 ورد المصحف اليومي";
       $("dailyWirdBody").innerHTML = `<div class="box"><p>ورد اليوم موحّد لجميع المشاركين، ويتغير تلقائيًا كل يوم.</p><p><b>الصفحتان المطلوبتان اليوم: ${pages[0]} و${pages[1]}</b></p><div class="quran-pages">${pages.map(n => `<a class="quran-page" href="https://quran.com/page/${n}" target="_blank" rel="noopener">فتح صفحة ${n} من المصحف ↗</a>`).join("")}</div></div>`;
       $("dailyWirdActions").innerHTML = `<button type="button" class="btn" data-close="dailyWirdModal">إغلاق</button><button type="button" class="btn primary" id="completeQuranBtn">أتممت قراءة الصفحتين (+25 نقطة)</button>`;
       $("completeQuranBtn").onclick = () => {
@@ -2060,7 +2246,7 @@
       }).join("");
 
       $("extras").innerHTML = `<button type="button" class="wird ${state.quran ? "done" : ""}" id="quranBtn">
-        <span><span class="check">${state.quran ? "✓" : ""}</span> 📖 ورد قراءة القرآن</span>
+        <span><span class="check">${state.quran ? "✓" : ""}</span> 📖 ورد قراءة المصحف</span>
         <span>
           <span class="pill">${state.quran ? "✓ تم" : "لم يتم"}</span>
           <span class="csub">${state.quran ? "+25 نقطة" : "2 ج مخالفة"}</span>
@@ -2070,11 +2256,11 @@
         ["adhkarAfterPrayer", "📿 أذكار ما بعد الصلاة", "+5 نقاط", true],
         ["adhkarMorning", "🌅 أذكار الصباح", "+5 نقاط", true],
         ["adhkarEvening", "🌙 أذكار المساء", "+5 نقاط", true],
+        ["qiyamNight", "🌌 قيام الليل", "+10 نقاط", true],
+        ["duhaPrayer", "☀️ صلاة الضحى", "+10 نقاط", true],
         ["fastMonday", "🤲 صيام يوم الاثنين", "+20 نقطة", new Date().getDay() === 1],
         ["fastThursday", "🤲 صيام يوم الخميس", "+20 نقطة", new Date().getDay() === 4],
-        ["fastWhiteDays", "🌕 صيام الأيام البيض (13-14-15)", "+20 نقطة", whiteToday],
-        ["sunnahRawatib", "🕌 السنن الرواتب", "+10 نقاط", true],
-        ["duhaPrayer", "☀️ صلاة الضحى", "+10 نقاط", true]
+        ["fastWhiteDays", "🌕 صيام الأيام البيض (13-14-15)", "+20 نقطة", whiteToday]
       ].map(([key, label, reward, available]) => `<button type="button" class="wird ${state[key] ? "done" : ""}" data-extra="${key}" ${available ? "" : "disabled"}>
         <span><span class="check">${state[key] ? "✓" : ""}</span> ${label}</span>
         <span><span class="pill">${state[key] ? "✓ تم" : (available ? "اختياري" : "غير متاح اليوم")}</span><span class="csub">${reward} — بدون مخالفات</span></span>
@@ -2100,6 +2286,22 @@
       $("quranBtn").onclick = openQuranPages;
     }
 
+    function updateTodayCompletion() {
+      const checks = [
+        ...PRAYERS.map(p => !!state.prayers[p.key]),
+        !!state.quran,
+        !!state.adhkarMorning,
+        !!state.adhkarEvening,
+        !!state.adhkarAfterPrayer,
+        !!state.qiyamNight,
+        !!state.duhaPrayer
+      ];
+      const doneCount = checks.filter(Boolean).length;
+      const pct = Math.round((doneCount / checks.length) * 100);
+      if ($("todayCompletionPct")) $("todayCompletionPct").textContent = `${pct}% (${doneCount}/${checks.length})`;
+      if ($("todayCompletionBar")) $("todayCompletionBar").style.width = `${pct}%`;
+    }
+
     function update() {
       const m = calc(state);
       $("livePoints").textContent = `${m.points} نقطة`;
@@ -2107,18 +2309,21 @@
       $("liveFine").className = "fine" + (!m.fine ? " clean" : "");
       $("liveBreak").textContent =
         (m.miss.length ? `الصلوات غير المسجلة: ${m.miss.join("، ")} | ` : "") +
-        (!state.quran ? "لم يتم تسجيل ورد القرآن. " : "") +
+        (!state.quran ? "لم يتم تسجيل ورد المصحف. " : "") +
+        (m.miniBonus ? `مكافأة الذكر اليومي: +${m.miniBonus} نقطة. ` : "") +
         (m.fine ? "المخالفة محسوبة وفق اللائحة." : "أحسنت! لا توجد مخالفات مسجلة.");
+      updateTodayCompletion();
     }
 
     function leaderboard() {
       const map = {};
       allLogs.forEach(r => {
-        const k = (r.name || "").trim();
-        if (!k) return;
-        if (!map[k]) map[k] = { name: k, points: 0, days: 0 };
-        map[k].points += Number(r.points) || 0;
-        map[k].days += 1;
+        const clean = normName(r.name);
+        const key = clean.toLowerCase();
+        if (!key) return;
+        if (!map[key]) map[key] = { name: clean, points: 0, days: 0 };
+        map[key].points += Number(r.points) || 0;
+        map[key].days += 1;
       });
       const top = Object.values(map).sort((a, b) => b.points - a.points).slice(0, 10);
       $("leaderBody").innerHTML = top.length
@@ -2127,7 +2332,7 @@
     }
 
     async function submit() {
-      const name = currentUser?.name || state.name.trim();
+      const name = normName(currentUser?.name || state.name);
       if (!name) return toast("يرجى تسجيل الدخول أولاً");
 
       const btn = $("submitBtn");
@@ -2154,9 +2359,10 @@
           fastMonday: !!state.fastMonday,
           fastThursday: !!state.fastThursday,
           fastWhiteDays: !!state.fastWhiteDays,
-          sunnahRawatib: !!state.sunnahRawatib,
+          qiyamNight: !!state.qiyamNight,
           duhaPrayer: !!state.duhaPrayer,
-          note: ($('dailyNoteInput')?.value || '').trim(),
+          miniDhikr: m.miniData,
+          note: ($("dailyNoteInput")?.value || "").trim(),
           points: m.points,
           fine: m.fine
         };
@@ -2196,7 +2402,8 @@
 
     $("myReportBtn").onclick = () => {
       if (!currentUser) return;
-      const rows = allLogs.filter(r => (r.name || "").trim().toLowerCase() === currentUser.name.trim().toLowerCase());
+      const clean = normName(currentUser.name).toLowerCase();
+      const rows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
       const pts = rows.reduce((s, r) => s + (Number(r.points) || 0), 0);
       const fines = rows.reduce((s, r) => s + (Number(r.fine) || 0), 0);
       $("stTitle").textContent = `كشف المتابعة: ${currentUser.name}`;
@@ -2212,7 +2419,7 @@
     $("printStatementBtn").onclick = () => window.print();
 
     $("adhanSettingsBtn").onclick = () => {
-      $("adhanVoiceSelect").value = adhanCfg.mode || "chime";
+      $("adhanVoiceSelect").value = adhanCfg.mode || "adhan_synth";
       $("customAdhanUrl").value = adhanCfg.url || "";
       $("customAudioField").style.display = $("adhanVoiceSelect").value === "custom_url" ? "block" : "none";
       $("adhanSettingsModal").classList.add("open");
@@ -2241,10 +2448,13 @@
     function renderAdmin() {
       const map = {};
       allLogs.forEach(r => {
-        if (!map[r.name]) map[r.name] = { name: r.name, days: 0, points: 0, fine: 0 };
-        map[r.name].days += 1;
-        map[r.name].points += Number(r.points) || 0;
-        map[r.name].fine += Number(r.fine) || 0;
+        const clean = normName(r.name);
+        const key = clean.toLowerCase();
+        if (!key) return;
+        if (!map[key]) map[key] = { name: clean, days: 0, points: 0, fine: 0 };
+        map[key].days += 1;
+        map[key].points += Number(r.points) || 0;
+        map[key].fine += Number(r.fine) || 0;
       });
       const people = Object.values(map).sort((a, b) => b.points - a.points);
 
@@ -2294,7 +2504,8 @@
       document.querySelectorAll("[data-statement]").forEach(b => {
         b.onclick = () => {
           const n = decodeURIComponent(b.dataset.statement);
-          const rows = allLogs.filter(r => r.name === n);
+          const clean = normName(n).toLowerCase();
+          const rows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
           $("stTitle").textContent = "كشف حساب: " + n;
           $("stBody").innerHTML = `عدد الأيام: <b>${rows.length}</b><br>إجمالي النقاط: <b>${rows.reduce((s, r) => s + (Number(r.points) || 0), 0)}</b><br>إجمالي المخالفات: <b>${rows.reduce((s, r) => s + (Number(r.fine) || 0), 0)} جنيه</b>`;
           $("statementModal").classList.add("open");
@@ -2331,7 +2542,7 @@
     $("filterName").oninput = renderAdmin;
     $("csvBtn").onclick = () => {
       const rows = [
-        ["التاريخ", "وقت التسجيل", "المشارك", ...PRAYERS.map(p => p.label), "القرآن", "النقاط", "المخالفة"],
+        ["التاريخ", "وقت التسجيل", "المشارك", ...PRAYERS.map(p => p.label), "المصحف", "النقاط", "المخالفة"],
         ...allLogs.map(r => [r.date, timeText(r.submittedAt), r.name, ...PRAYERS.map(p => (r.prayers?.[p.key] ? "نعم" : "لا")), r.quran ? "نعم" : "لا", r.points, r.fine])
       ];
       const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -2400,39 +2611,22 @@
       alertPrefs.wird = !alertPrefs.wird;
       saveAlertPrefs();
       syncAlertButtons();
-      toast(alertPrefs.wird ? "تم تفعيل تذكير الأذكار والقرآن" : "تم إيقاف تذكير الأذكار والقرآن");
+      toast(alertPrefs.wird ? "تم تفعيل تذكير الأذكار والمصحف" : "تم إيقاف تذكير الأذكار والقرآن");
     };
 
     $("toggleSoundChime").onclick = () => {
       alertPrefs.sound = !alertPrefs.sound;
       saveAlertPrefs();
       syncAlertButtons();
-      if (alertPrefs.sound) playGentleChime();
+      if (alertPrefs.sound) playAdhanCall("تجربة");
       toast(alertPrefs.sound ? "تم تفعيل صوت الأذان والتنبيه" : "تم كتم صوت الأذان والتنبيه");
     };
 
-    // عدّاد الاستغفار والصلاة على النبي ﷺ
-    const MINI_DHIKR_KEY = "muwazaba_mini_dhikr_v1";
-    function loadMiniDhikr() {
-      let data = { date: today(), istighfar: 0, salawat: 0 };
-      try {
-        const saved = JSON.parse(localStorage.getItem(MINI_DHIKR_KEY) || "null");
-        if (saved && saved.date === today()) data = saved;
-      } catch (e) {}
-      if ($("istighfarCount")) $("istighfarCount").textContent = data.istighfar;
-      if ($("salawatCount")) $("salawatCount").textContent = data.salawat;
-      return data;
-    }
-    function saveMiniDhikr(data) {
-      try { localStorage.setItem(MINI_DHIKR_KEY, JSON.stringify(data)); } catch (e) {}
-      if ($("istighfarCount")) $("istighfarCount").textContent = data.istighfar;
-      if ($("salawatCount")) $("salawatCount").textContent = data.salawat;
-    }
     if ($("istighfarBtn")) {
       $("istighfarBtn").onclick = () => {
         const d = loadMiniDhikr();
         d.istighfar += 1;
-        saveMiniDhikr(d);
+        saveMiniDhikr(d, "istighfar");
         if (alertPrefs.sound) playGentleChime();
       };
     }
@@ -2440,19 +2634,18 @@
       $("salawatBtn").onclick = () => {
         const d = loadMiniDhikr();
         d.salawat += 1;
-        saveMiniDhikr(d);
+        saveMiniDhikr(d, "salawat");
         if (alertPrefs.sound) playGentleChime();
       };
     }
 
-    // مؤشر الاستقرار اليومي وأكثر صلاة/ورد يحتاج اهتمامًا
     function updateStabilityAndFocus() {
       if (!currentUser) return;
-      const clean = currentUser.name.trim().toLowerCase();
-      const rows = allLogs.filter(r => (r.name || "").trim().toLowerCase() === clean).slice(0, 14);
+      const clean = normName(currentUser.name).toLowerCase();
+      const rows = allLogs.filter(r => normName(r.name).toLowerCase() === clean).slice(0, 14);
       if (!rows.length) {
         if ($("stabilityText")) $("stabilityText").textContent = "سجّل أول يوم لبدء قياس استقرارك.";
-        if ($("focusPrayerText")) $("focusPrayerText").textContent = "ابدأ اليوم بإتمام الصلوات الخمس والورد.";
+        if ($("focusPrayerText")) $("focusPrayerText").textContent = "ابدأ اليوم بإتمام الصلوات الخمس وورد المصحف.";
         return;
       }
       const perfectDays = rows.filter(r => Number(r.fine) === 0).length;
@@ -2461,10 +2654,10 @@
 
       const missMap = {};
       PRAYERS.forEach(p => { missMap[p.label] = 0; });
-      missMap["ورد القرآن"] = 0;
+      missMap["ورد المصحف"] = 0;
       rows.forEach(r => {
         PRAYERS.forEach(p => { if (!r.prayers?.[p.key]) missMap[p.label] += 1; });
-        if (!r.quran) missMap["ورد القرآن"] += 1;
+        if (!r.quran) missMap["ورد المصحف"] += 1;
       });
       const worst = Object.entries(missMap).sort((a, b) => b[1] - a[1])[0];
       if ($("focusPrayerText")) {
@@ -2474,8 +2667,6 @@
       }
     }
 
-    // التنبيه الجماعي من المشرف عبر Firestore (مع fallback محلي)
-    const BROADCAST_KEY = "muwazaba_broadcast_v1";
     async function loadBroadcast() {
       let msg = "";
       try {
@@ -2504,7 +2695,6 @@
       };
     }
 
-    // نسخ التقرير الأسبوعي الجاهز للمشاركة
     if ($("copyWeeklyReportBtn")) {
       $("copyWeeklyReportBtn").onclick = async () => {
         const map = {};
@@ -2514,8 +2704,9 @@
         allLogs.forEach(r => {
           const d = new Date(`${r.date}T00:00:00`);
           if (d >= since) {
-            if (!map[r.name]) map[r.name] = 0;
-            map[r.name] += Number(r.points) || 0;
+            const clean = normName(r.name);
+            if (!map[clean]) map[clean] = 0;
+            map[clean] += Number(r.points) || 0;
           }
         });
         const top = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -2529,13 +2720,14 @@
           await navigator.clipboard.writeText(report);
           toast("تم نسخ التقرير الأسبوعي للحافظة!");
         } catch (e) {
-          toast("تعذّر النسخ التلقائي — افتح الكونسول أو انسخه يدويًا");
+          toast("تعذّر النسخ التلقائي — انسخ التقرير يدويًا");
         }
       };
     }
 
     loadAlertState();
     loadMiniDhikr();
+    renderLampTip();
     loadBroadcast();
     loadPrayerTimesForDamietta();
     updateRamadanCountdown();
@@ -2552,9 +2744,9 @@
   </script>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>
