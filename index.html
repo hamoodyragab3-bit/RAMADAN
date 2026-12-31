@@ -161,6 +161,11 @@
       border: 1px solid var(--gold);
       color: #6d5318;
     }
+    .event-title-chip {
+      background: #ecfdf5;
+      border-color: #34d399;
+      color: #065f46;
+    }
     .streak-pill {
       background: #fff3e0;
       color: #b45309;
@@ -185,7 +190,7 @@
       font-size: 12px;
     }
     .insight-box b { color: var(--green); display: block; margin-bottom: 3px; font-size: 12.5px; }
-    .mushaf-card {
+    .mushaf-card, .events-box {
       background: linear-gradient(145deg, #fffdf6, #f5fbf8);
       border: 1.5px solid var(--gold);
       border-radius: 14px;
@@ -216,6 +221,19 @@
       background: #fff;
       font: 700 13px 'Cairo', sans-serif;
       color: var(--txt);
+    }
+    .event-card-item {
+      background: #fff;
+      border: 1px solid #dcebe4;
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
     }
     .prog-track {
       width: 100%;
@@ -843,7 +861,7 @@
           </div>
         </div>
 
-        <!-- قسم المصحف الشريف بديل متابعة الختمة -->
+        <!-- قسم المصحف الشريف -->
         <div class="mushaf-card">
           <div class="mushaf-head">
             <b>📖 المصحف الشريف</b>
@@ -855,6 +873,16 @@
             <a id="goMushafPageLink" href="https://quran.com/page/1" target="_blank" rel="noopener" class="btn primary">فتح الصفحة ↗</a>
             <button type="button" class="btn" id="openDailyWirdFromMushafBtn">ورد اليوم</button>
           </div>
+        </div>
+
+        <!-- أحداث وألقاب وشهادات تقدير -->
+        <div class="events-box" id="eventsSection">
+          <div class="mushaf-head">
+            <b>🏅 الأحداث والألقاب والشهادات</b>
+            <span id="monthLabelBadge" style="font-size:11px;font-weight:700;color:var(--mut)"></span>
+          </div>
+          <div style="font-size:12px;color:var(--mut)">أتمم الأحداث المتاحة للحصول على نقاط إضافية، ألقاب خاصة، وشهادات تقدير.</div>
+          <div id="eventsList"></div>
         </div>
 
         <div class="insight-grid">
@@ -906,12 +934,12 @@
           <small>يمكن تعديل تسجيل اليوم بإعادة الحفظ</small>
         </button>
 
-        <div class="rules">الفجر: ١٥ نقطة أو ٥ جنيه مخالفة | باقي الصلوات: ١٠ نقاط أو ٢ جنيه | القرآن: ٢٥ نقطة أو ٢ جنيه | كل ١٠٠ استغفار أو صلاة على النبي: +١٠ نقاط</div>
+        <div class="rules">الفجر: ١٥ نقطة أو ٥ جنيه مخالفة | باقي الصلوات: ١٠ نقاط أو ٢ جنيه | المصحف: ٢٥ نقطة أو ٢ جنيه | كل ١٠٠ استغفار أو صلاة على النبي: +١٠ نقاط</div>
 
-        <div class="label"><span>🏆 لوحة الصدارة</span><span class="hint">حسب إجمالي النقاط</span></div>
+        <div class="label"><span>🏆 لوحة الصدارة (أول ٣)</span><span class="hint">نقاط الشهر الهجري الحالي</span></div>
         <div class="twrap">
           <table>
-            <thead><tr><th>المركز</th><th>المشارك</th><th>النقاط</th><th>الأيام</th></tr></thead>
+            <thead><tr><th>المركز</th><th>المشارك</th><th>نقاط الشهر</th><th>الأيام</th></tr></thead>
             <tbody id="leaderBody"></tbody>
           </table>
         </div>
@@ -924,11 +952,34 @@
         <h2 style="margin:0;color:var(--green);font-size:18px">لوحة المشرف</h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn primary" id="csvBtn">تصدير CSV</button>
+          <button type="button" class="btn danger" id="resetMonthPointsBtn">🔄 تصفير نقاط الشهر الهجري</button>
           <button type="button" class="btn" id="passBtn">تغيير كلمة السر</button>
           <button type="button" class="btn danger" id="logoutBtn">خروج</button>
         </div>
       </div>
       <div class="stats" id="stats"></div>
+
+      <!-- إضافة حدث يزيد النقاط ويعطي لقبًا أو شهادة تقدير -->
+      <div class="label"><span>إضافة حدث (نقاط + لقب + شهادة تقدير)</span></div>
+      <div class="box" style="margin-bottom:12px">
+        <div class="field">
+          <label for="eventTitleInput">اسم الحدث</label>
+          <input class="name" id="eventTitleInput" placeholder="مثال: تحدي صلاة الفجر أو ختمة الأسبوع">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="field">
+            <label for="eventPointsInput">نقاط الحدث</label>
+            <input type="number" min="1" class="name" id="eventPointsInput" placeholder="مثال: 50" value="50">
+          </div>
+          <div class="field">
+            <label for="eventTitleBadgeInput">اللقب الممنوح</label>
+            <input class="name" id="eventTitleBadgeInput" placeholder="مثال: فارس الفجر">
+          </div>
+        </div>
+        <button type="button" class="btn primary" id="addEventBtn">➕ إضافة الحدث</button>
+        <div id="adminEventsList" style="margin-top:10px"></div>
+      </div>
+
       <div class="label"><span>إدارة الحلقات والتنبيه الجماعي</span></div>
       <div class="box" style="margin-bottom:12px">
         <div class="field">
@@ -941,10 +992,10 @@
         </div>
       </div>
 
-      <div class="label">تجميع كل مشارك</div>
+      <div class="label">تجميع كل مشارك (وإزالة المخالفات بعد السداد)</div>
       <div class="twrap">
         <table>
-          <thead><tr><th>المشارك</th><th>الأيام</th><th>النقاط</th><th>المخالفات</th><th>كشف</th></tr></thead>
+          <thead><tr><th>المشارك</th><th>الأيام</th><th>نقاط الشهر</th><th>المخالفات</th><th>سداد المخالفات</th><th>كشف</th></tr></thead>
           <tbody id="summaryBody"></tbody>
         </table>
       </div>
@@ -961,7 +1012,7 @@
       <input class="filter" id="filterName" placeholder="بحث باسم المشارك...">
       <div class="twrap">
         <table>
-          <thead><tr><th>التاريخ</th><th>وقت التسجيل</th><th>المشارك</th><th>الصلوات</th><th>القرآن</th><th>النقاط</th><th>المخالفة</th><th>إجراء</th></tr></thead>
+          <thead><tr><th>التاريخ</th><th>وقت التسجيل</th><th>المشارك</th><th>الصلوات</th><th>المصحف</th><th>النقاط</th><th>المخالفة</th><th>إجراء</th></tr></thead>
           <tbody id="logsBody"></tbody>
         </table>
       </div>
@@ -1119,6 +1170,9 @@
     const NIGHT_DHIKR_KEY = "muwazaba_night_dhikr_v1";
     const MINI_DHIKR_KEY = "muwazaba_mini_dhikr_v1";
     const BROADCAST_KEY = "muwazaba_broadcast_v1";
+    const EVENTS_KEY = "muwazaba_events_v1";
+    const EVENT_CLAIMS_KEY = "muwazaba_event_claims_v1";
+    const MONTH_RESET_KEY = "muwazaba_month_reset_epoch_v1";
 
     const PRAYERS = [
       { key: "fajr", label: "صلاة الفجر", icon: "🌅", points: 15, fine: 5 },
@@ -1166,6 +1220,163 @@
     function today() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function currentHijriMonthKey(dateInput = new Date()) {
+      const d = typeof dateInput === "string"
+        ? new Date(`${dateInput}T12:00:00`)
+        : dateInput;
+      if (!d || Number.isNaN(d.getTime())) return "";
+      const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
+        year: "numeric",
+        month: "2-digit"
+      }).formatToParts(d);
+      const y = parts.find(p => p.type === "year")?.value || "";
+      const m = parts.find(p => p.type === "month")?.value || "";
+      return y && m ? `${y}-${m.padStart(2, "0")}` : "";
+    }
+
+    function currentHijriMonthName(date = new Date()) {
+      return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+        month: "long",
+        year: "numeric"
+      }).format(date);
+    }
+
+    function getMonthResetEpoch() {
+      try { return Number(localStorage.getItem(MONTH_RESET_KEY) || "0") || 0; } catch (e) { return 0; }
+    }
+
+    function isInCurrentActiveMonth(record) {
+      if (!record || !record.date) return false;
+      const activeHijriMonth = currentHijriMonthKey(new Date());
+      const recordHijriMonth = currentHijriMonthKey(record.date);
+      if (!activeHijriMonth || recordHijriMonth !== activeHijriMonth) return false;
+
+      const resetEpoch = getMonthResetEpoch();
+      if (!resetEpoch) return true;
+      const recTime = new Date(record.updatedAt || record.submittedAt || `${record.date}T12:00:00`).getTime();
+      return !Number.isFinite(recTime) || recTime >= resetEpoch;
+    }
+
+    function loadEvents() {
+      try {
+        const list = JSON.parse(localStorage.getItem(EVENTS_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch (e) { return []; }
+    }
+
+    function saveEvents(list) {
+      try { localStorage.setItem(EVENTS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadEventClaims() {
+      try {
+        const map = JSON.parse(localStorage.getItem(EVENT_CLAIMS_KEY) || "{}");
+        return map && typeof map === "object" ? map : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveEventClaims(map) {
+      try { localStorage.setItem(EVENT_CLAIMS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function getUserClaimedEvents(name = currentUser?.name) {
+      if (!name) return [];
+      const claims = loadEventClaims();
+      const userKey = slugName(name);
+      const ids = Array.isArray(claims[userKey]) ? claims[userKey] : [];
+      const events = loadEvents();
+      return events.filter(ev => ids.includes(ev.id));
+    }
+
+    function getUserEventBonusPoints(name = currentUser?.name) {
+      return getUserClaimedEvents(name).reduce((sum, ev) => sum + (Number(ev.points) || 0), 0);
+    }
+
+    function renderEventsSection() {
+      if ($("monthLabelBadge")) $("monthLabelBadge").textContent = `شهر ${currentHijriMonthName()}`;
+      const listEl = $("eventsList");
+      if (!listEl) return;
+      const events = loadEvents();
+      if (!events.length) {
+        listEl.innerHTML = `<div class="event-card-item"><span>لا توجد أحداث مضافة حاليًا.</span></div>`;
+        return;
+      }
+      const claimed = currentUser ? getUserClaimedEvents(currentUser.name).map(e => e.id) : [];
+      listEl.innerHTML = events.map(ev => {
+        const isDone = claimed.includes(ev.id);
+        return `
+          <div class="event-card-item">
+            <div>
+              <b>${safe(ev.title)}</b>
+              <div style="font-size:11px;color:var(--mut)">+${Number(ev.points) || 0} نقطة${ev.badgeTitle ? ` • لقب: <b>${safe(ev.badgeTitle)}</b>` : ""}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${isDone
+                ? `<button type="button" class="btn" data-cert-event="${safe(ev.id)}">🏆 شهادة الحدث</button><span class="badge-chip event-title-chip">✓ مكتمل</span>`
+                : `<button type="button" class="btn primary" data-claim-event="${safe(ev.id)}">إتمام الحدث</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-claim-event]").forEach(btn => {
+        btn.onclick = () => {
+          if (!currentUser) return toast("سجّل الدخول أولاً لإتمام الحدث");
+          const ev = events.find(x => x.id === btn.dataset.claimEvent);
+          if (!ev) return;
+          const claims = loadEventClaims();
+          const uKey = slugName(currentUser.name);
+          const arr = Array.isArray(claims[uKey]) ? claims[uKey] : [];
+          if (!arr.includes(ev.id)) arr.push(ev.id);
+          claims[uKey] = arr;
+          saveEventClaims(claims);
+          renderEventsSection();
+          updateStreakAndBadges();
+          update();
+          leaderboard();
+          toast(`🎉 أتممت حدث «${ev.title}» وحصلت على +${ev.points} نقطة${ev.badgeTitle ? ` ولقب ${ev.badgeTitle}` : ""}`);
+        };
+      });
+
+      listEl.querySelectorAll("[data-cert-event]").forEach(btn => {
+        btn.onclick = () => {
+          if (!currentUser) return;
+          const ev = events.find(x => x.id === btn.dataset.certEvent);
+          if (!ev) return;
+          downloadEventCertificate(currentUser.name, ev);
+        };
+      });
+    }
+
+    function renderAdminEvents() {
+      const box = $("adminEventsList");
+      if (!box) return;
+      const events = loadEvents();
+      if (!events.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--mut)">لا توجد أحداث مسجلة بعد.</div>`;
+        return;
+      }
+      box.innerHTML = events.map(ev => `
+        <div class="event-card-item">
+          <div>
+            <b>${safe(ev.title)}</b> (+${Number(ev.points) || 0} نقطة${ev.badgeTitle ? ` — لقب: ${safe(ev.badgeTitle)}` : ""})
+          </div>
+          <button type="button" class="btn danger" data-del-event="${safe(ev.id)}">حذف</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-del-event]").forEach(btn => {
+        btn.onclick = () => {
+          const next = loadEvents().filter(x => x.id !== btn.dataset.delEvent);
+          saveEvents(next);
+          renderAdminEvents();
+          renderEventsSection();
+          toast("تم حذف الحدث");
+        };
+      });
     }
 
     function hijriDayNumber(date = new Date()) {
@@ -1323,21 +1534,20 @@
       playSynthAdhan();
     }
 
-    // نداء أذان متدرج بمقام هادئ (حجازي/بياتي مبسط) لتنبيه الصلاة
     function playSynthAdhan() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         const phrase = [
-          { f: 293.66, d: 0.42 }, // رة
-          { f: 392.00, d: 0.52 }, // صول
-          { f: 440.00, d: 0.46 }, // لا
-          { f: 466.16, d: 0.58 }, // سي بيمول (حجاز)
-          { f: 440.00, d: 0.45 }, // لا
-          { f: 392.00, d: 0.65 }, // صول
-          { f: 329.63, d: 0.48 }, // مي
-          { f: 293.66, d: 0.85 }  // رة قرار
+          { f: 293.66, d: 0.42 },
+          { f: 392.00, d: 0.52 },
+          { f: 440.00, d: 0.46 },
+          { f: 466.16, d: 0.58 },
+          { f: 440.00, d: 0.45 },
+          { f: 392.00, d: 0.65 },
+          { f: 329.63, d: 0.48 },
+          { f: 293.66, d: 0.85 }
         ];
         let offset = 0.05;
         phrase.forEach(n => {
@@ -1671,6 +1881,7 @@
       $("welcomeName").textContent = cleanUser.name;
       loadExisting();
       renderLampTip();
+      renderEventsSection();
       renderCards();
       update();
       updateStreakAndBadges();
@@ -1682,7 +1893,7 @@
     function updateWeeklyInsights() {
       if (!currentUser) return;
       const clean = normName(currentUser.name).toLowerCase();
-      const userRows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
+      const userRows = allLogs.filter(r => normName(r.name).toLowerCase() === clean && isInCurrentActiveMonth(r));
       const now = new Date();
       const startOfThisWeek = new Date(now);
       startOfThisWeek.setHours(0, 0, 0, 0);
@@ -1846,8 +2057,14 @@
       if (total >= 250) badges.push("🥈 متميز (250+)");
       if (total >= 500) badges.push("🥇 قدوة (500+)");
       if (total >= 1000) badges.push("💎 ماسي (1000+)");
+
+      const claimedEvents = getUserClaimedEvents(currentUser.name);
+      claimedEvents.forEach(ev => {
+        if (ev.badgeTitle) badges.push(`🏅 ${ev.badgeTitle}`);
+      });
+
       $("userBadges").innerHTML = badges.length
-        ? badges.map(b => `<span class="badge-chip">${b}</span>`).join("")
+        ? badges.map(b => `<span class="badge-chip ${b.startsWith("🏅") ? "event-title-chip" : ""}">${safe(b)}</span>`).join("")
         : `<span class="badge-chip">🌿 بداية موفقة</span>`;
     }
 
@@ -1951,8 +2168,17 @@
 
     function getParticipantTotal(name) {
       const clean = normName(name).toLowerCase();
-      return allLogs.filter(r => normName(r.name).toLowerCase() === clean)
+      const logsPts = allLogs
+        .filter(r => normName(r.name).toLowerCase() === clean && isInCurrentActiveMonth(r))
         .reduce((sum, r) => sum + (Number(r.points) || 0), 0);
+      return logsPts + getUserEventBonusPoints(name);
+    }
+
+    function getParticipantUnpaidFine(name) {
+      const clean = normName(name).toLowerCase();
+      return allLogs
+        .filter(r => normName(r.name).toLowerCase() === clean && !r.finePaid)
+        .reduce((sum, r) => sum + (Number(r.fine) || 0), 0);
     }
 
     function getCertificateTheme(total) {
@@ -1983,30 +2209,52 @@
       };
     }
 
-    async function downloadCertificate(name, total) {
+    async function renderCertificateCanvas(htmlInner, fileName) {
       if (!window.html2canvas || !window.jspdf?.jsPDF) {
         return toast("تعذّر تحميل أدوات إنشاء PDF.");
       }
-      const theme = getCertificateTheme(total);
       const stage = $("certificateStage");
-      stage.innerHTML = `<div class="certificate-paper ${theme.tierClass}" dir="rtl">
-        <div style="font-size:32px;letter-spacing:6px">✦ ✧ ✦</div>
-        <div style="font-size:23px;font-weight:800">${theme.badge}</div>
-        <h2>${theme.title}</h2>
-        <div class="cert-copy">${theme.subtitle}</div>
-        <div class="cert-name">${safe(name)}</div>
-        <div class="cert-copy">${theme.closing}<br>بحصوله على رصيد قدره</div>
-        <div class="cert-points">${Number(total).toLocaleString("ar-EG")} نقطة</div>
-        <div class="cert-copy">نسأل الله له الثبات والقبول والمزيد من التوفيق</div>
-        <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:18px"><span>التاريخ: ${dateText()}</span><span>🌿 بارك الله فيك 🌿</span></div>
-      </div>`;
+      stage.innerHTML = htmlInner;
       try {
         const canvas = await html2canvas(stage.firstElementChild, { scale: 2, backgroundColor: "#fffdf6", useCORS: true });
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
         pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 297, 210);
-        pdf.save(`شهادة-${name.replace(/[\/:*?"<>|]/g, "-")}-${total}-نقطة.pdf`);
+        pdf.save(fileName);
       } catch (err) { toast("حدث خطأ أثناء إنشاء الشهادة"); }
+    }
+
+    async function downloadCertificate(name, total) {
+      const theme = getCertificateTheme(total);
+      await renderCertificateCanvas(`
+        <div class="certificate-paper ${theme.tierClass}" dir="rtl">
+          <div style="font-size:32px;letter-spacing:6px">✦ ✧ ✦</div>
+          <div style="font-size:23px;font-weight:800">${theme.badge}</div>
+          <h2>${theme.title}</h2>
+          <div class="cert-copy">${theme.subtitle}</div>
+          <div class="cert-name">${safe(name)}</div>
+          <div class="cert-copy">${theme.closing}<br>بحصوله على رصيد قدره</div>
+          <div class="cert-points">${Number(total).toLocaleString("ar-EG")} نقطة</div>
+          <div class="cert-copy">نسأل الله له الثبات والقبول والمزيد من التوفيق</div>
+          <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:18px"><span>التاريخ: ${dateText()}</span><span>🌿 بارك الله فيك 🌿</span></div>
+        </div>
+      `, `شهادة-${name.replace(/[\/:*?"<>|]/g, "-")}-${total}-نقطة.pdf`);
+    }
+
+    async function downloadEventCertificate(name, ev) {
+      await renderCertificateCanvas(`
+        <div class="certificate-paper tier-1000" dir="rtl">
+          <div style="font-size:32px;letter-spacing:6px">🏅 ✦ 🏅</div>
+          <div style="font-size:23px;font-weight:800">شهادة إتمام حدث مميز</div>
+          <h2>${safe(ev.title)}</h2>
+          <div class="cert-copy">تُمنح شهادة التقدير هذه إلى</div>
+          <div class="cert-name">${safe(name)}</div>
+          <div class="cert-copy">لإتمامه الحدث بنجاح وحصوله على لقب <b>«${safe(ev.badgeTitle || "مشارك متميز")}»</b></div>
+          <div class="cert-points">+${Number(ev.points || 0).toLocaleString("ar-EG")} نقطة</div>
+          <div class="cert-copy">مع أطيب التمنيات بدوام التوفيق والثبات</div>
+          <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:18px"><span>التاريخ: ${dateText()}</span><span>🌿 المواظبة على الطاعة 🌿</span></div>
+        </div>
+      `, `شهادة-حدث-${name.replace(/[\/:*?"<>|]/g, "-")}.pdf`);
     }
 
     function calc(x) {
@@ -2322,13 +2570,18 @@
         const key = clean.toLowerCase();
         if (!key) return;
         if (!map[key]) map[key] = { name: clean, points: 0, days: 0 };
-        map[key].points += Number(r.points) || 0;
-        map[key].days += 1;
+        if (isInCurrentActiveMonth(r)) {
+          map[key].points += Number(r.points) || 0;
+          map[key].days += 1;
+        }
       });
-      const top = Object.values(map).sort((a, b) => b.points - a.points).slice(0, 10);
-      $("leaderBody").innerHTML = top.length
-        ? top.map((x, i) => `<tr><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td><td>${safe(x.name)}</td><td>${x.points}</td><td>${x.days}</td></tr>`).join("")
-        : `<tr><td colspan="4" style="text-align:center">لا توجد تسجيلات بعد</td></tr>`;
+      Object.values(map).forEach(entry => {
+        entry.points += getUserEventBonusPoints(entry.name);
+      });
+      const topThree = Object.values(map).sort((a, b) => b.points - a.points).slice(0, 3);
+      $("leaderBody").innerHTML = topThree.length
+        ? topThree.map((x, i) => `<tr><td>${["🥇", "🥈", "🥉"][i]}</td><td>${safe(x.name)}</td><td>${x.points}</td><td>${x.days}</td></tr>`).join("")
+        : `<tr><td colspan="4" style="text-align:center">لا توجد تسجيلات لهذا الشهر الهجري بعد</td></tr>`;
     }
 
     async function submit() {
@@ -2364,7 +2617,8 @@
           miniDhikr: m.miniData,
           note: ($("dailyNoteInput")?.value || "").trim(),
           points: m.points,
-          fine: m.fine
+          fine: m.fine,
+          finePaid: m.fine === 0 ? true : false
         };
 
         await setDoc(doc(db, "muwazaba_logs", docId), rec);
@@ -2382,7 +2636,7 @@
           <div style="margin-bottom:8px;font-weight:800;color:var(--green)">${getEncouragementMessage(m)}</div>
           تم حفظ متابعة <b>${safe(name)}</b><hr>
           نقاط اليوم: <b>${m.points}</b><br>
-          إجمالي نقاطك: <b>${total}</b><br>
+          رصيد الشهر الهجري (${currentHijriMonthName()}): <b>${total}</b><br>
           المخالفات: <b>${m.fine} جنيه</b><br>
           وقت التسجيل: <b>${timeText(rec.submittedAt)}</b><br>
           ${reachedNow ? `<div style="margin-top:12px;padding:12px;border:1px solid #ebd083;border-radius:10px;background:#fffdf6;color:#0b4632;font-weight:800">🎉 ألف مبروك! استحققت شهادة التقدير (${theme.title}).</div>` : ""}
@@ -2404,13 +2658,15 @@
       if (!currentUser) return;
       const clean = normName(currentUser.name).toLowerCase();
       const rows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
-      const pts = rows.reduce((s, r) => s + (Number(r.points) || 0), 0);
-      const fines = rows.reduce((s, r) => s + (Number(r.fine) || 0), 0);
+      const monthPts = getParticipantTotal(currentUser.name);
+      const unpaidFines = getParticipantUnpaidFine(currentUser.name);
+      const claimedEvents = getUserClaimedEvents(currentUser.name);
       $("stTitle").textContent = `كشف المتابعة: ${currentUser.name}`;
       $("stBody").innerHTML = `
         عدد الأيام المسجلة: <b>${rows.length}</b><br>
-        إجمالي النقاط: <b>${pts}</b><br>
-        إجمالي المخالفات: <b>${fines} جنيه</b><br>
+        نقاط الشهر الهجري (${currentHijriMonthName()}): <b>${monthPts}</b><br>
+        المخالفات المستحقة غير المسددة: <b>${unpaidFines} جنيه</b><br>
+        الأحداث المكتملة: <b>${claimedEvents.length}</b><br>
         السلسلة المتواصلة الحالية: <b>${getStreak(currentUser.name)} يوم</b>
       `;
       $("statementModal").classList.add("open");
@@ -2441,6 +2697,7 @@
       $("mainContent").classList.add("app-hidden");
       $("authView").style.display = "none";
       $("adminView").classList.add("active");
+      renderAdminEvents();
       await Promise.all([fetchLogs(), fetchUsers()]);
       renderAdmin();
     }
@@ -2453,16 +2710,23 @@
         if (!key) return;
         if (!map[key]) map[key] = { name: clean, days: 0, points: 0, fine: 0 };
         map[key].days += 1;
-        map[key].points += Number(r.points) || 0;
-        map[key].fine += Number(r.fine) || 0;
+        if (isInCurrentActiveMonth(r)) {
+          map[key].points += Number(r.points) || 0;
+        }
+        if (!r.finePaid) {
+          map[key].fine += Number(r.fine) || 0;
+        }
+      });
+      Object.values(map).forEach(entry => {
+        entry.points += getUserEventBonusPoints(entry.name);
       });
       const people = Object.values(map).sort((a, b) => b.points - a.points);
 
       $("stats").innerHTML = `
         <div class="stat">المشاركون<br><b>${people.length}</b></div>
         <div class="stat">الحسابات المسجلة<br><b>${allUsers.length}</b></div>
-        <div class="stat">النقاط<br><b>${allLogs.reduce((s, r) => s + (Number(r.points) || 0), 0)}</b></div>
-        <div class="stat">المخالفات<br><b>${allLogs.reduce((s, r) => s + (Number(r.fine) || 0), 0)} ج</b></div>
+        <div class="stat">نقاط الشهر الهجري<br><b>${people.reduce((s, p) => s + p.points, 0)}</b></div>
+        <div class="stat">المخالفات غير المسددة<br><b>${people.reduce((s, p) => s + p.fine, 0)} ج</b></div>
       `;
 
       const q = $("filterName").value.trim().toLowerCase();
@@ -2483,13 +2747,62 @@
         : `<tr><td colspan="4" style="text-align:center">لا توجد حسابات مسجلة</td></tr>`;
 
       $("summaryBody").innerHTML = people.length
-        ? people.map(p => `<tr><td>${safe(p.name)}</td><td>${p.days}</td><td>${p.points}</td><td>${p.fine} ج</td><td><button type="button" class="btn" data-statement="${encodeURIComponent(p.name)}">كشف</button></td></tr>`).join("")
-        : `<tr><td colspan="5">لا توجد بيانات</td></tr>`;
+        ? people.map(p => `<tr>
+            <td>${safe(p.name)}</td>
+            <td>${p.days}</td>
+            <td>${p.points}</td>
+            <td>${p.fine} ج</td>
+            <td>${p.fine > 0 ? `<button type="button" class="btn primary" data-clear-fine="${encodeURIComponent(p.name)}">تم الدفع / إزالة</button>` : `<span style="color:var(--mid);font-weight:700">خالص</span>`}</td>
+            <td><button type="button" class="btn" data-statement="${encodeURIComponent(p.name)}">كشف</button></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6">لا توجد بيانات</td></tr>`;
 
       const filtered = allLogs.filter(r => !q || (r.name || "").toLowerCase().includes(q));
       $("logsBody").innerHTML = filtered.length
-        ? filtered.map(r => `<tr><td>${safe(r.date)}</td><td>${timeText(r.submittedAt)}</td><td>${safe(r.name)}</td><td>${PRAYERS.filter(p => r.prayers?.[p.key]).length}/${PRAYERS.length}</td><td>${r.quran ? "قرأ" : "لم يقرأ"}</td><td>${r.points}</td><td>${r.fine} ج</td><td><button type="button" class="btn danger" data-del="${safe(r.id)}">حذف</button></td></tr>`).join("")
+        ? filtered.map(r => `<tr>
+            <td>${safe(r.date)}</td>
+            <td>${timeText(r.submittedAt)}</td>
+            <td>${safe(r.name)}</td>
+            <td>${PRAYERS.filter(p => r.prayers?.[p.key]).length}/${PRAYERS.length}</td>
+            <td>${r.quran ? "قرأ" : "لم يقرأ"}</td>
+            <td>${r.points}</td>
+            <td>${r.finePaid ? "0 ج (مسدد)" : `${r.fine} ج`}</td>
+            <td>
+              ${!r.finePaid && Number(r.fine) > 0 ? `<button type="button" class="btn" data-pay-log="${safe(r.id)}">سداد</button>` : ""}
+              <button type="button" class="btn danger" data-del="${safe(r.id)}">حذف</button>
+            </td>
+          </tr>`).join("")
         : `<tr><td colspan="8">لا توجد سجلات</td></tr>`;
+
+      document.querySelectorAll("[data-clear-fine]").forEach(b => {
+        b.onclick = async () => {
+          const targetName = decodeURIComponent(b.dataset.clearFine).toLowerCase();
+          const userLogs = allLogs.filter(r => normName(r.name).toLowerCase() === targetName && !r.finePaid && Number(r.fine) > 0);
+          try {
+            await Promise.all(userLogs.map(r => setDoc(doc(db, "muwazaba_logs", r.id), { ...r, fine: 0, finePaid: true, fineClearedAt: new Date().toISOString() })));
+            await fetchLogs();
+            renderAdmin();
+            toast("تم تأكيد سداد وإزالة المخالفات للمشارك");
+          } catch (err) {
+            toast("تعذّر تحديث المخالفات");
+          }
+        };
+      });
+
+      document.querySelectorAll("[data-pay-log]").forEach(b => {
+        b.onclick = async () => {
+          const row = allLogs.find(x => x.id === b.dataset.payLog);
+          if (!row) return;
+          try {
+            await setDoc(doc(db, "muwazaba_logs", row.id), { ...row, fine: 0, finePaid: true, fineClearedAt: new Date().toISOString() });
+            await fetchLogs();
+            renderAdmin();
+            toast("تمت إزالة مخالفة هذا اليوم");
+          } catch (err) {
+            toast("تعذّر إزالة المخالفة");
+          }
+        };
+      });
 
       document.querySelectorAll("[data-del]").forEach(b => {
         b.onclick = async () => {
@@ -2507,10 +2820,47 @@
           const clean = normName(n).toLowerCase();
           const rows = allLogs.filter(r => normName(r.name).toLowerCase() === clean);
           $("stTitle").textContent = "كشف حساب: " + n;
-          $("stBody").innerHTML = `عدد الأيام: <b>${rows.length}</b><br>إجمالي النقاط: <b>${rows.reduce((s, r) => s + (Number(r.points) || 0), 0)}</b><br>إجمالي المخالفات: <b>${rows.reduce((s, r) => s + (Number(r.fine) || 0), 0)} جنيه</b>`;
+          $("stBody").innerHTML = `عدد الأيام: <b>${rows.length}</b><br>نقاط الشهر الهجري الحالي: <b>${getParticipantTotal(n)}</b><br>المخالفات غير المسددة: <b>${getParticipantUnpaidFine(n)} جنيه</b>`;
           $("statementModal").classList.add("open");
         };
       });
+    }
+
+    if ($("resetMonthPointsBtn")) {
+      $("resetMonthPointsBtn").onclick = () => {
+        try {
+          localStorage.setItem(MONTH_RESET_KEY, String(Date.now()));
+          localStorage.setItem(EVENT_CLAIMS_KEY, "{}");
+        } catch (e) {}
+        leaderboard();
+        renderEventsSection();
+        updateStreakAndBadges();
+        updateWeeklyInsights();
+        renderAdmin();
+        toast("تم تصفير نقاط الشهر الهجري الحالي بنجاح");
+      };
+    }
+
+    if ($("addEventBtn")) {
+      $("addEventBtn").onclick = () => {
+        const title = $("eventTitleInput").value.trim();
+        const points = Number($("eventPointsInput").value) || 0;
+        const badgeTitle = $("eventTitleBadgeInput").value.trim();
+        if (!title || points <= 0) return toast("أدخل اسم الحدث وعدد النقاط");
+        const list = loadEvents();
+        list.unshift({
+          id: `ev_${Date.now()}`,
+          title,
+          points,
+          badgeTitle
+        });
+        saveEvents(list);
+        $("eventTitleInput").value = "";
+        $("eventTitleBadgeInput").value = "";
+        renderAdminEvents();
+        renderEventsSection();
+        toast("تمت إضافة الحدث بنجاح");
+      };
     }
 
     $("dateLabel").textContent = "اليوم: " + dateText();
@@ -2542,8 +2892,8 @@
     $("filterName").oninput = renderAdmin;
     $("csvBtn").onclick = () => {
       const rows = [
-        ["التاريخ", "وقت التسجيل", "المشارك", ...PRAYERS.map(p => p.label), "المصحف", "النقاط", "المخالفة"],
-        ...allLogs.map(r => [r.date, timeText(r.submittedAt), r.name, ...PRAYERS.map(p => (r.prayers?.[p.key] ? "نعم" : "لا")), r.quran ? "نعم" : "لا", r.points, r.fine])
+        ["التاريخ", "وقت التسجيل", "المشارك", ...PRAYERS.map(p => p.label), "المصحف", "النقاط", "المخالفة", "حالة المخالفة"],
+        ...allLogs.map(r => [r.date, timeText(r.submittedAt), r.name, ...PRAYERS.map(p => (r.prayers?.[p.key] ? "نعم" : "لا")), r.quran ? "نعم" : "لا", r.points, r.finePaid ? 0 : r.fine, r.finePaid ? "مسدد" : "مستحق"])
       ];
       const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -2648,7 +2998,7 @@
         if ($("focusPrayerText")) $("focusPrayerText").textContent = "ابدأ اليوم بإتمام الصلوات الخمس وورد المصحف.";
         return;
       }
-      const perfectDays = rows.filter(r => Number(r.fine) === 0).length;
+      const perfectDays = rows.filter(r => Number(r.fine) === 0 || r.finePaid).length;
       const pct = Math.round((perfectDays / rows.length) * 100);
       if ($("stabilityText")) $("stabilityText").textContent = `نسبة الالتزام التام: ${pct}% (${perfectDays} من آخر ${rows.length} أيام)`;
 
@@ -2703,15 +3053,15 @@
         since.setDate(since.getDate() - 6);
         allLogs.forEach(r => {
           const d = new Date(`${r.date}T00:00:00`);
-          if (d >= since) {
+          if (d >= since && isInCurrentActiveMonth(r)) {
             const clean = normName(r.name);
             if (!map[clean]) map[clean] = 0;
             map[clean] += Number(r.points) || 0;
           }
         });
-        const top = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const top = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 3);
         const lines = [
-          "🏆 التقرير الأسبوعي — المواظبة على الطاعة",
+          `🏆 التقرير الأسبوعي (${currentHijriMonthName()} — أول ٣) — المواظبة على الطاعة`,
           ...top.map(([n, p], i) => `${i + 1}. ${n} — ${p} نقطة`),
           top.length ? "" : "لا توجد تسجيلات هذا الأسبوع بعد."
         ];
@@ -2728,6 +3078,7 @@
     loadAlertState();
     loadMiniDhikr();
     renderLampTip();
+    renderEventsSection();
     loadBroadcast();
     loadPrayerTimesForDamietta();
     updateRamadanCountdown();
